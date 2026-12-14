@@ -24,3 +24,12 @@ class MediaTests(unittest.TestCase):
         self.assertIsNone(found['2026-12-14'][2])
         self.assertEqual(found['2026-12-14-how-its-made'][2],vtt)
         with self.assertRaises(ValueError): pairs(files+[vtt,vtt],date(2026,12,14))
+
+    def test_table(self):
+        notes='Chapters\nTimestamp\n\tChapter Title\n\tDescription\n\t00:00\n\tOpening\n\tIntro\n\t01:12\n\tNext story\n\tMore'
+        self.assertEqual(note_chapters(notes)[1]['startTime'],72)
+
+    def test_links(self):
+        from sync_drive import linked_sources
+        self.assertEqual(linked_sources('News\nFull Transcript\nHi','[News](https://example.com/a)'),
+                         'News — https://example.com/a\n\nFull Transcript\nHi')

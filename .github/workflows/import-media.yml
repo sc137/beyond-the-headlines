@@ -1,4 +1,4 @@
-name: Import existing episode media
+name: Recheck transcripts and special edition sources
 on:
   push:
     branches: [main]

@@ -81,3 +81,40 @@ jobs:
       - name: Deploy the validated podcast
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - name: Verify the live feed and podcast files
+        env:
+          FEED_URL: https://sc137.github.io/beyond-the-headlines/feed.xml
+        shell: python
+        run: |
+          import json, os, time, urllib.request, xml.etree.ElementTree as ET
+          from urllib.parse import urljoin
+          base=os.environ['FEED_URL']
+          ns='{https://podcastindex.org/namespace/1.0}'
+          def read(url):
+              with urllib.request.urlopen(url + '?check=' + str(time.time_ns()),timeout=15) as r:
+                  return r.read(), r.headers.get_content_type()
+          for n in range(6):
+              try:
+                  data,_=read(base)
+                  entries=ET.fromstring(data).findall('channel/item')
+                  assert 0 < len(entries) <= 10
+                  seen=set()
+                  for item in entries:
+                      guid=item.findtext('guid')
+                      assert guid and guid not in seen
+                      seen.add(guid)
+                      for tag in ('transcript','chapters'):
+                          for ref in item.findall(ns+tag):
+                              url=ref.attrib['url']
+                              assert url.startswith(urljoin(base,'media/'))
+                              body,content_type=read(url)
+                              if tag=='transcript':
+                                  assert content_type=='text/vtt' and body.decode('utf-8-sig').startswith('WEBVTT')
+                              else:
+                                  assert json.loads(body)['chapters']
+                              print('Verified',tag,url.rsplit('/',1)[-1],content_type)
+                  print('Live RSS verified:',len(seen),'distinct episodes.')
+                  break
+              except Exception:
+                  if n == 5: raise
+                  time.sleep(10)

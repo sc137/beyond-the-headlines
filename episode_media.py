@@ -1,4 +1,5 @@
 """Podcasting 2.0 episode files and accessible player controls."""
+import hashlib
 import json
 import re
 import subprocess
@@ -44,7 +45,25 @@ def captions(raw, duration):
     if not cues: raise ValueError('Empty transcript')
     return cues
 
+def chapter_table(notes):
+    # A Google Docs chapter table exports as one line per cell.
+    lines=notes.splitlines()
+    for i,line in enumerate(lines):
+        if line.strip().strip('#* ').casefold()!='chapters': continue
+        if [l.strip().lower() for l in lines[i+1:i+4]]!=['timestamp','chapter title','description']: continue
+        j=i+4
+        triples=[]
+        while j+2<len(lines) and re.fullmatch(r'(?:\d+:)?\d{1,2}:[0-5]\d',lines[j].strip()):
+            triples.append(tuple(l.strip() for l in lines[j:j+3]))
+            j+=3
+        if triples:
+            return triples,'\n'.join(lines[:i]+lines[j:])
+    return [],notes
+
 def note_chapters(notes):
+    table,_=chapter_table(notes)
+    if table:
+        return [dict(startTime=timestamp(time),title=title) for time,title,_ in table]
     rows=[]
     active=False
     for line in notes.splitlines():
@@ -62,6 +81,13 @@ def chapters(audio,notes,duration):
     rows=[dict(startTime=round(float(c['start_time']),3),title=c.get('tags',{}).get('title','').strip())
           for c in result.get('chapters',[])]
     if not rows: rows=note_chapters(notes)
+    if not rows:
+        # Transcript-based cut points for older episodes without embedded markers.
+        source=Path('chapter_cues')/(audio.stem+'.json')
+        if source.is_file():
+            saved=json.loads(source.read_text(encoding='utf-8'))
+            if hashlib.md5(audio.read_bytes()).hexdigest()==saved['audioMd5']:
+                rows=saved['chapters']
     last=-1
     for row in rows:
         start=row['startTime']
@@ -124,8 +150,13 @@ def controls(key,item,render):
     chapter_html=transcript=track=''
     if markers.exists():
         rows=json.loads(markers.read_text(encoding='utf-8'))['chapters']
-        chapter_html='<details open class="chapters"><summary>Chapters</summary>'+''.join(
-            jump(r['startTime'],r['title']) for r in rows)+'</details>'
+        table,remaining=chapter_table(notes)
+        if table and len(table)==len(rows) and all(abs(timestamp(t[0])-r['startTime'])<1 for t,r in zip(table,rows)):
+            notes=remaining
+            buttons=[jump(r['startTime'],t[1]+' — '+t[2]) for t,r in zip(table,rows)]
+        else:
+            buttons=[jump(r['startTime'],r['title']) for r in rows]
+        chapter_html='<details open class="chapters"><summary>Chapters</summary>'+''.join(buttons)+'</details>'
         # Remove only duplicate lines from the web view. Preserve all original RSS notes.
         if note_chapters(notes):
             notes=re.sub(r'(?im)^[ \t#*]*(?:episode[ \t]+)?chapters[ \t:*]*\n(?:[ \t]*(?:[-*] )?[\[(]?\d{1,2}:\d{2}[^\n]*(?:\n|$))+','',notes)

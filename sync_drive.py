@@ -103,6 +103,31 @@ def pairs(files,today):
         complete[key]=(g['audio'][0][1],g['notes'][0][1],vtts[0] if vtts else None)
     return complete
 
+def linked_sources(notes,markdown):
+    """Restore links lost in the Google Docs plain-text export."""
+    # Only restore explicit web links in the show notes. Ignore embedded images.
+    main,*tail=re.split(r'(?im)(^[ \t#*]*(?:full[ \t]+)?transcript[ \t:*]*$)',notes,maxsplit=1)
+    clean=lambda s: re.sub(r'[^a-z0-9]+','',s.casefold())
+    lines=main.splitlines()
+    extras=[]
+    seen=set()
+    for label,url in re.findall(r'(?<!!)\[([^\]\n]+)\]\(<?(https?://[^\s<>()]+)>?\)',markdown):
+        url=url.replace('\\_','_')
+        if url in seen or url in notes or not label: continue
+        if urllib.parse.urlparse(url).hostname in ('www.google.com','google.com'):
+            url=urllib.parse.parse_qs(urllib.parse.urlparse(url).query).get('q',[url])[0]
+        if url in notes or not re.fullmatch(r'https?://[^\s<>"\\]+',url): continue
+        seen.add(url)
+        idx=next((i for i,l in enumerate(lines) if clean(l)==clean(label)),None)
+        if idx is None:
+            extras.append(re.sub(r'[*_\\]','',label)+' — '+url)
+        else:
+            lines[idx]+=' — '+url
+    if not seen: return notes
+    if extras: lines.extend(['','Source links',*extras])
+    print(f'Restored {len(seen)} embedded source links.')
+    return '\n'.join(lines).rstrip()+('\n\n'+''.join(tail) if tail else '')
+
 def fetch_pair(pair, path):
     mp,doc,vtt=pair
     size=int(mp['size'])
@@ -123,6 +148,9 @@ def fetch_pair(pair, path):
         raise ValueError('Missing or unpublished notes')
     if len(notes.splitlines())<2:
         raise ValueError('Expected a title and show notes')
+    if doc['mimeType']==DOC:
+        markdown=get('/'+doc['id']+'/export',mimeType='text/markdown').decode('utf-8-sig')
+        notes=linked_sources(notes,markdown)
     raw_vtt=None
     if vtt is not None:
         raw_vtt=get('/'+vtt['id'],alt='media')
