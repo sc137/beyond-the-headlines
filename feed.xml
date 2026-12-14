@@ -28,37 +28,37 @@ Hosts: Marcus (Orus) &amp; David (Charon)
 Schedule: Twice weekly (Sundays &amp; Thursdays, daytime)
 Runtime: ~2 minutes 33 seconds | Format: 96 kbps MP3 + Markdown Shownotes
 1. How Episodes Are Sourced
-Cadence &amp; Scope: Each Sunday and Thursday, the automated workflow searches for the top 3 to 4 major U.S. and global political news stories from the preceding 3 to 4 days.
-Perspective Diversity: Rather than relying on a single wire service or outlet, sourcing cross-references mainstream reporting, conservative and progressive commentary, international press, and primary government or legal records.
-Narrative Deconstruction: Following a No Agenda-style methodology, each story is broken down into:
-The competing frames: How different outlets spin or emphasize the same underlying event.
-The deeper thread: Underlying political or financial incentives, multi-month or multi-year context, and verified facts separated from rumors or fringe theories.
+* Cadence &amp; Scope: Each Sunday and Thursday, the automated workflow searches for the top 3 to 4 major U.S. and global political news stories from the preceding 3 to 4 days.
+* Perspective Diversity: Rather than relying on a single wire service or outlet, sourcing cross-references mainstream reporting, conservative and progressive commentary, international press, and primary government or legal records.
+* Narrative Deconstruction: Following a No Agenda-style methodology, each story is broken down into:
+   * The competing frames: How different outlets spin or emphasize the same underlying event.
+   * The deeper thread: Underlying political or financial incentives, multi-month or multi-year context, and verified facts separated from rumors or fringe theories.
 2. How the Transcript &amp; Shownotes Are Generated
-Complete Shownotes First: The verified research is first compiled into a structured written breakdown (deconstructed_brief_YYYY_MM_DD.md) saved to The Deconstructed Brief Google Drive folder, complete with competing frames, deeper threads, and clickable source URLs.
-Dialogue Adaptation: Those exact breakdowns are then adapted into a conversational two-person podcast script (roughly 500 to 650 words for regular episodes; ~430 words for this bonus brief) between co-hosts Marcus and David.
-Written for the Ear: Scripts are formatted in plain prose with numbers, dates, and abbreviations spelled out phonetically for natural speech, structured turn-by-turn (Marcus: / David:) for lively back-and-forth banter.
+* Complete Shownotes First: The verified research is first compiled into a structured written breakdown (deconstructed_brief_YYYY_MM_DD.md) saved to The Deconstructed Brief Google Drive folder, complete with competing frames, deeper threads, and clickable source URLs.
+* Dialogue Adaptation: Those exact breakdowns are then adapted into a conversational two-person podcast script (roughly 500 to 650 words for regular episodes; ~430 words for this bonus brief) between co-hosts Marcus and David.
+* Written for the Ear: Scripts are formatted in plain prose with numbers, dates, and abbreviations spelled out phonetically for natural speech, structured turn-by-turn (Marcus: / David:) for lively back-and-forth banter.
 3. How the Voices &amp; Audio Are Created
-Multi-Speaker Neural TTS: The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices—Orus for Marcus and Charon for David—with conversational pacing and natural inflection.
-Audio Encoding &amp; Delivery: The TTS engine outputs a 24 kHz mono WAV file, which is then transcoded via FFmpeg into a compact 96 kbps MP3 (deconstructed_brief_YYYY_MM_DD.mp3).
-Drive &amp; RSS Handoff: Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.</description>
+* Multi-Speaker Neural TTS: The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices—Orus for Marcus and Charon for David—with conversational pacing and natural inflection.
+* Audio Encoding &amp; Delivery: The TTS engine outputs a 24 kHz mono WAV file, which is then transcoded via FFmpeg into a compact 96 kbps MP3 (deconstructed_brief_YYYY_MM_DD.mp3).
+* Drive &amp; RSS Handoff: Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.</description>
       <content:encoded>&lt;p&gt;&lt;strong&gt;Beyond the Headlines — Bonus Edition:&lt;/strong&gt; How This Show Is Made (December 14, 2026)&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Hosts:&lt;/strong&gt; Marcus (Orus) &amp;amp; David (Charon)&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Schedule:&lt;/strong&gt; Twice weekly (Sundays &amp;amp; Thursdays, daytime)&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Runtime:&lt;/strong&gt; ~2 minutes 33 seconds | Format: 96 kbps MP3 + Markdown Shownotes&lt;/p&gt;
 &lt;h3&gt;1. How Episodes Are Sourced&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;Cadence &amp;amp; Scope:&lt;/strong&gt; Each Sunday and Thursday, the automated workflow searches for the top 3 to 4 major U.S. and global political news stories from the preceding 3 to 4 days.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Perspective Diversity:&lt;/strong&gt; Rather than relying on a single wire service or outlet, sourcing cross-references mainstream reporting, conservative and progressive commentary, international press, and primary government or legal records.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Narrative Deconstruction:&lt;/strong&gt; Following a No Agenda-style methodology, each story is broken down into:&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;The competing frames:&lt;/strong&gt; How different outlets spin or emphasize the same underlying event.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;The deeper thread:&lt;/strong&gt; Underlying political or financial incentives, multi-month or multi-year context, and verified facts separated from rumors or fringe theories.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Cadence &amp;amp; Scope:&lt;/strong&gt; Each Sunday and Thursday, the automated workflow searches for the top 3 to 4 major U.S. and global political news stories from the preceding 3 to 4 days.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Perspective Diversity:&lt;/strong&gt; Rather than relying on a single wire service or outlet, sourcing cross-references mainstream reporting, conservative and progressive commentary, international press, and primary government or legal records.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Narrative Deconstruction:&lt;/strong&gt; Following a No Agenda-style methodology, each story is broken down into:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* The competing frames:&lt;/strong&gt; How different outlets spin or emphasize the same underlying event.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* The deeper thread:&lt;/strong&gt; Underlying political or financial incentives, multi-month or multi-year context, and verified facts separated from rumors or fringe theories.&lt;/p&gt;
 &lt;h3&gt;2. How the Transcript &amp;amp; Shownotes Are Generated&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;Complete Shownotes First:&lt;/strong&gt; The verified research is first compiled into a structured written breakdown (deconstructed_brief_YYYY_MM_DD.md) saved to The Deconstructed Brief Google Drive folder, complete with competing frames, deeper threads, and clickable source URLs.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Dialogue Adaptation:&lt;/strong&gt; Those exact breakdowns are then adapted into a conversational two-person podcast script (roughly 500 to 650 words for regular episodes; ~430 words for this bonus brief) between co-hosts Marcus and David.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Written for the Ear:&lt;/strong&gt; Scripts are formatted in plain prose with numbers, dates, and abbreviations spelled out phonetically for natural speech, structured turn-by-turn (Marcus: / David:) for lively back-and-forth banter.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Complete Shownotes First:&lt;/strong&gt; The verified research is first compiled into a structured written breakdown (deconstructed_brief_YYYY_MM_DD.md) saved to The Deconstructed Brief Google Drive folder, complete with competing frames, deeper threads, and clickable source URLs.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Dialogue Adaptation:&lt;/strong&gt; Those exact breakdowns are then adapted into a conversational two-person podcast script (roughly 500 to 650 words for regular episodes; ~430 words for this bonus brief) between co-hosts Marcus and David.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Written for the Ear:&lt;/strong&gt; Scripts are formatted in plain prose with numbers, dates, and abbreviations spelled out phonetically for natural speech, structured turn-by-turn (Marcus: / David:) for lively back-and-forth banter.&lt;/p&gt;
 &lt;h3&gt;3. How the Voices &amp;amp; Audio Are Created&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;Multi-Speaker Neural TTS:&lt;/strong&gt; The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices—Orus for Marcus and Charon for David—with conversational pacing and natural inflection.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Audio Encoding &amp;amp; Delivery:&lt;/strong&gt; The TTS engine outputs a 24 kHz mono WAV file, which is then transcoded via FFmpeg into a compact 96 kbps MP3 (deconstructed_brief_YYYY_MM_DD.mp3).&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Drive &amp;amp; RSS Handoff:&lt;/strong&gt; Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.&lt;/p&gt;</content:encoded>
+&lt;p&gt;&lt;strong&gt;* Multi-Speaker Neural TTS:&lt;/strong&gt; The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices—Orus for Marcus and Charon for David—with conversational pacing and natural inflection.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Audio Encoding &amp;amp; Delivery:&lt;/strong&gt; The TTS engine outputs a 24 kHz mono WAV file, which is then transcoded via FFmpeg into a compact 96 kbps MP3 (deconstructed_brief_YYYY_MM_DD.mp3).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Drive &amp;amp; RSS Handoff:&lt;/strong&gt; Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.&lt;/p&gt;</content:encoded>
       <enclosure url="https://sc137.github.io/beyond-the-headlines/2026-12-14-how-its-made.mp3" length="1839789" type="audio/mpeg" />
       <itunes:duration>153</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
@@ -71,40 +71,40 @@ Drive &amp; RSS Handoff: Both the .mp3 audio file and the .md shownotes document
       <pubDate>Mon, 14 Dec 2026 11:29:53 -0800</pubDate>
       <description>Beyond the Headlines — December 14, 2026
 1. The Miami G20: Golf Clubs, Video Links, and Host Leverage
-The competing frames: Cable critics have dubbed the Trump National Doral summit a "conflict of interest summit," spotlighting that delegations were told to bring vehicles large enough to transport Trump G20-branded golf clubs while the White House insists the resort is charging "at cost." Administration allies and some European leaders frame it as pragmatic table-setting: Vladimir Putin is appearing by video link, and Finnish President Alexander Stubb told Fox News "it's always better to listen than to press the mute button," even as the UK's Andy Burnham vowed to confront Putin on Ukraine and South African President Cyril Ramaphosa was barred from attending.
-The deeper thread: Beyond the resort optics, this continues a multi-year shift away from consensus-driven multilateral summits toward host-driven bilateral leverage, where access to the microphone—and who gets barred at the door—becomes a negotiating chip.
-Sources:
-CNN: https://www.cnn.com/2026/12/13/politics/trump-g20-leaders-host-doral
-Time: https://time.com/article/2026/12/14/g20-summit-miami-trump-putin-appearance-zelensky-russia-tensions/
+* The competing frames: Cable critics have dubbed the Trump National Doral summit a "conflict of interest summit," spotlighting that delegations were told to bring vehicles large enough to transport Trump G20-branded golf clubs while the White House insists the resort is charging "at cost." Administration allies and some European leaders frame it as pragmatic table-setting: Vladimir Putin is appearing by video link, and Finnish President Alexander Stubb told Fox News "it's always better to listen than to press the mute button," even as the UK's Andy Burnham vowed to confront Putin on Ukraine and South African President Cyril Ramaphosa was barred from attending.
+* The deeper thread: Beyond the resort optics, this continues a multi-year shift away from consensus-driven multilateral summits toward host-driven bilateral leverage, where access to the microphone—and who gets barred at the door—becomes a negotiating chip.
+* Sources:
+   * CNN: https://www.cnn.com/2026/12/13/politics/trump-g20-leaders-host-doral
+   * Time: https://time.com/article/2026/12/14/g20-summit-miami-trump-putin-appearance-zelensky-russia-tensions/
 2. The Farm Bill: Farmland Headlines vs. Lobbying Fine Print
-The competing frames: After Congress passed 11th-hour funding to avert a shutdown into the new year, House Speaker Mike Johnson is rushing to patch conservative objections to the farm bill ahead of a Senate vote. Much of the public messaging centers on barring Chinese entities from buying U.S. farmland.
-The deeper thread: USDA figures show non-U.S. entities own only about 5% of American farmland total—with Canadian buyers holding ~34% of that foreign share and Chinese buyers ~0.5%. The louder national-security headline obscures where the real legislative friction sits: a provision delaying states from absorbing part of SNAP (food stamp) costs, alongside clauses critics describe as a "pesticide industry wishlist" that shields chemical manufacturers from legal liability.
-Sources:
-The Guardian: https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates
-AFGE: https://www.afge.org/article/congress-averts-shutdown-for-now-keeps-agencies-funded-until-spring/
+* The competing frames: After Congress passed 11th-hour funding to avert a shutdown into the new year, House Speaker Mike Johnson is rushing to patch conservative objections to the farm bill ahead of a Senate vote. Much of the public messaging centers on barring Chinese entities from buying U.S. farmland.
+* The deeper thread: USDA figures show non-U.S. entities own only about 5% of American farmland total—with Canadian buyers holding ~34% of that foreign share and Chinese buyers ~0.5%. The louder national-security headline obscures where the real legislative friction sits: a provision delaying states from absorbing part of SNAP (food stamp) costs, alongside clauses critics describe as a "pesticide industry wishlist" that shields chemical manufacturers from legal liability.
+* Sources:
+   * The Guardian: https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates
+   * AFGE: https://www.afge.org/article/congress-averts-shutdown-for-now-keeps-agencies-funded-until-spring/
 3. The Quiet White House Hearing on Fed Governor Lisa Cook
-What happened: A three-member White House committee held a closed-door hearing on December 14 to weigh whether there is cause to remove Federal Reserve Governor Lisa Cook, while acknowledging the Justice Department has no active criminal investigation into her.
-The deeper thread: Rather than an isolated personnel dispute, this is an ongoing stress test of presidential removal power and the statutory independence of the Federal Reserve.
-Sources:
-Around Prague / US News Roundup: https://aroundprague.cz/en/news/us/trump-news-today-december-14-2026-lisa-cook-hearing-at-the-white-house-and</description>
+* What happened: A three-member White House committee held a closed-door hearing on December 14 to weigh whether there is cause to remove Federal Reserve Governor Lisa Cook, while acknowledging the Justice Department has no active criminal investigation into her.
+* The deeper thread: Rather than an isolated personnel dispute, this is an ongoing stress test of presidential removal power and the statutory independence of the Federal Reserve.
+* Sources:
+   * Around Prague / US News Roundup: https://aroundprague.cz/en/news/us/trump-news-today-december-14-2026-lisa-cook-hearing-at-the-white-house-and</description>
       <content:encoded>&lt;p&gt;Beyond the Headlines — December 14, 2026&lt;/p&gt;
 &lt;h3&gt;1. The Miami G20: Golf Clubs, Video Links, and Host Leverage&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;The competing frames:&lt;/strong&gt; Cable critics have dubbed the Trump National Doral summit a "conflict of interest summit," spotlighting that delegations were told to bring vehicles large enough to transport Trump G20-branded golf clubs while the White House insists the resort is charging "at cost." Administration allies and some European leaders frame it as pragmatic table-setting: Vladimir Putin is appearing by video link, and Finnish President Alexander Stubb told Fox News "it's always better to listen than to press the mute button," even as the UK's Andy Burnham vowed to confront Putin on Ukraine and South African President Cyril Ramaphosa was barred from attending.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;The deeper thread:&lt;/strong&gt; Beyond the resort optics, this continues a multi-year shift away from consensus-driven multilateral summits toward host-driven bilateral leverage, where access to the microphone—and who gets barred at the door—becomes a negotiating chip.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Sources:&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;CNN:&lt;/strong&gt; &lt;a href="https://www.cnn.com/2026/12/13/politics/trump-g20-leaders-host-doral"&gt;https://www.cnn.com/2026/12/13/politics/trump-g20-leaders-host-doral&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Time:&lt;/strong&gt; &lt;a href="https://time.com/article/2026/12/14/g20-summit-miami-trump-putin-appearance-zelensky-russia-tensions/"&gt;https://time.com/article/2026/12/14/g20-summit-miami-trump-putin-appearance-zelensky-russia-tensions/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* The competing frames:&lt;/strong&gt; Cable critics have dubbed the Trump National Doral summit a "conflict of interest summit," spotlighting that delegations were told to bring vehicles large enough to transport Trump G20-branded golf clubs while the White House insists the resort is charging "at cost." Administration allies and some European leaders frame it as pragmatic table-setting: Vladimir Putin is appearing by video link, and Finnish President Alexander Stubb told Fox News "it's always better to listen than to press the mute button," even as the UK's Andy Burnham vowed to confront Putin on Ukraine and South African President Cyril Ramaphosa was barred from attending.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* The deeper thread:&lt;/strong&gt; Beyond the resort optics, this continues a multi-year shift away from consensus-driven multilateral summits toward host-driven bilateral leverage, where access to the microphone—and who gets barred at the door—becomes a negotiating chip.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Sources:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* CNN:&lt;/strong&gt; &lt;a href="https://www.cnn.com/2026/12/13/politics/trump-g20-leaders-host-doral"&gt;https://www.cnn.com/2026/12/13/politics/trump-g20-leaders-host-doral&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Time:&lt;/strong&gt; &lt;a href="https://time.com/article/2026/12/14/g20-summit-miami-trump-putin-appearance-zelensky-russia-tensions/"&gt;https://time.com/article/2026/12/14/g20-summit-miami-trump-putin-appearance-zelensky-russia-tensions/&lt;/a&gt;&lt;/p&gt;
 &lt;h3&gt;2. The Farm Bill: Farmland Headlines vs. Lobbying Fine Print&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;The competing frames:&lt;/strong&gt; After Congress passed 11th-hour funding to avert a shutdown into the new year, House Speaker Mike Johnson is rushing to patch conservative objections to the farm bill ahead of a Senate vote. Much of the public messaging centers on barring Chinese entities from buying U.S. farmland.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;The deeper thread:&lt;/strong&gt; USDA figures show non-U.S. entities own only about 5% of American farmland total—with Canadian buyers holding ~34% of that foreign share and Chinese buyers ~0.5%. The louder national-security headline obscures where the real legislative friction sits: a provision delaying states from absorbing part of SNAP (food stamp) costs, alongside clauses critics describe as a "pesticide industry wishlist" that shields chemical manufacturers from legal liability.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Sources:&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;The Guardian:&lt;/strong&gt; &lt;a href="https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates"&gt;https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;AFGE:&lt;/strong&gt; &lt;a href="https://www.afge.org/article/congress-averts-shutdown-for-now-keeps-agencies-funded-until-spring/"&gt;https://www.afge.org/article/congress-averts-shutdown-for-now-keeps-agencies-funded-until-spring/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* The competing frames:&lt;/strong&gt; After Congress passed 11th-hour funding to avert a shutdown into the new year, House Speaker Mike Johnson is rushing to patch conservative objections to the farm bill ahead of a Senate vote. Much of the public messaging centers on barring Chinese entities from buying U.S. farmland.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* The deeper thread:&lt;/strong&gt; USDA figures show non-U.S. entities own only about 5% of American farmland total—with Canadian buyers holding ~34% of that foreign share and Chinese buyers ~0.5%. The louder national-security headline obscures where the real legislative friction sits: a provision delaying states from absorbing part of SNAP (food stamp) costs, alongside clauses critics describe as a "pesticide industry wishlist" that shields chemical manufacturers from legal liability.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Sources:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* The Guardian:&lt;/strong&gt; &lt;a href="https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates"&gt;https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* AFGE:&lt;/strong&gt; &lt;a href="https://www.afge.org/article/congress-averts-shutdown-for-now-keeps-agencies-funded-until-spring/"&gt;https://www.afge.org/article/congress-averts-shutdown-for-now-keeps-agencies-funded-until-spring/&lt;/a&gt;&lt;/p&gt;
 &lt;h3&gt;3. The Quiet White House Hearing on Fed Governor Lisa Cook&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;What happened:&lt;/strong&gt; A three-member White House committee held a closed-door hearing on December 14 to weigh whether there is cause to remove Federal Reserve Governor Lisa Cook, while acknowledging the Justice Department has no active criminal investigation into her.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;The deeper thread:&lt;/strong&gt; Rather than an isolated personnel dispute, this is an ongoing stress test of presidential removal power and the statutory independence of the Federal Reserve.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Sources:&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Around Prague / US News Roundup:&lt;/strong&gt; &lt;a href="https://aroundprague.cz/en/news/us/trump-news-today-december-14-2026-lisa-cook-hearing-at-the-white-house-and"&gt;https://aroundprague.cz/en/news/us/trump-news-today-december-14-2026-lisa-cook-hearing-at-the-white-house-and&lt;/a&gt;&lt;/p&gt;</content:encoded>
+&lt;p&gt;&lt;strong&gt;* What happened:&lt;/strong&gt; A three-member White House committee held a closed-door hearing on December 14 to weigh whether there is cause to remove Federal Reserve Governor Lisa Cook, while acknowledging the Justice Department has no active criminal investigation into her.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* The deeper thread:&lt;/strong&gt; Rather than an isolated personnel dispute, this is an ongoing stress test of presidential removal power and the statutory independence of the Federal Reserve.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Sources:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;* Around Prague / US News Roundup:&lt;/strong&gt; &lt;a href="https://aroundprague.cz/en/news/us/trump-news-today-december-14-2026-lisa-cook-hearing-at-the-white-house-and"&gt;https://aroundprague.cz/en/news/us/trump-news-today-december-14-2026-lisa-cook-hearing-at-the-white-house-and&lt;/a&gt;&lt;/p&gt;</content:encoded>
       <enclosure url="https://sc137.github.io/beyond-the-headlines/2026-12-14.mp3" length="2338605" type="audio/mpeg" />
       <itunes:duration>195</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
