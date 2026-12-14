@@ -9,10 +9,11 @@ from zoneinfo import ZoneInfo
 
 SITE = "https://sc137.github.io/beyond-the-headlines/"
 TITLE = "Beyond the Headlines"
-AUTHOR = "Sable Cantus with AI Assistance"
+AUTHOR = "Automated AI Workflow managed by Sable Cantus"
 INTRO = ("How does the same story look across different news outlets? Beyond the Headlines "
          "compares coverage, traces the history behind each debate, and links to the reporting "
-         "so you can draw your own conclusions.")
+         "so you can draw your own conclusions."
+         "This podcast is created by AI and managed by Sable.")
 IT = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM = "http://www.w3.org/2005/Atom"
 CONTENT = "http://purl.org/rss/1.0/modules/content/"
