@@ -1,0 +1,25 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro: Turning the Microscope on Ourselves"
+    },
+    {
+      "startTime": 31.254,
+      "title": "1. How Episodes Are Sourced"
+    },
+    {
+      "startTime": 64.854,
+      "title": "2. How the Transcript & Shownotes Are Generated"
+    },
+    {
+      "startTime": 102.964,
+      "title": "3. How the Voices & Audio Are Created"
+    },
+    {
+      "startTime": 137.064,
+      "title": "Drive & RSS Handoff / Outro"
+    }
+  ]
+}

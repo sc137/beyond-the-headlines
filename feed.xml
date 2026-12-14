@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" version="2.0">
   <channel>
     <title>Beyond the Headlines</title>
     <link>https://sc137.github.io/beyond-the-headlines/</link>
@@ -18,6 +18,164 @@
       <title>Beyond the Headlines</title>
       <link>https://sc137.github.io/beyond-the-headlines/</link>
     </image>
+    <item>
+      <title>Beyond the Headlines — Special AI Edition (December 14, 2026)</title>
+      <link>https://sc137.github.io/beyond-the-headlines/#episode-2026-12-14-ai-special</link>
+      <guid isPermaLink="false">7abe3a3d-a334-569b-925a-bc26c05a4d3d</guid>
+      <pubDate>Mon, 14 Dec 2026 14:09:22 -0800</pubDate>
+      <description>Beyond the Headlines — Special AI Edition (December 14, 2026)
+Hosts: Marcus (Orus) &amp; David (Charon)
+Runtime: ~3 minutes 35 seconds | Format: 96 kbps MP3 (ID3v2 Chapters) + WebVTT Transcript
+Chapters
+Timestamp
+	Chapter Title
+	Description
+	00:00
+	Intro
+	Show overview and welcome
+	00:25
+	1. Dario Amodei on 60 Minutes &amp; Anthropic's Model 7 Paper
+	Contradictions between public safety stance and internal capabilities
+	01:34
+	2. AI Cyberattack on 81 U.S. Government Servers &amp; G20 Pressure
+	Rapid exploit compression via ARTEX and international fallout
+	02:26
+	3. OpenAI's 42% Enterprise Miss &amp; Nscale's $45B Data Center Pause
+	Revenue plateauing, power bottlenecks, and infrastructure financing strains
+	03:27
+	Outro
+	Concluding thoughts and preview of next episode
+	1. Dario Amodei on 60 Minutes vs. Anthropic's "Model 7" Paper
+The competing frames: On CBS's 60 Minutes (Dec. 13), Anthropic CEO Dario Amodei told correspondent Ross Douthat that existential AI risk is "much lower" than 10%, compared AI development to growing a plant rather than designing a bridge ("we don't know how they work"), and criticized peers like Mark Zuckerberg and Jensen Huang for treating AI safety like a simple "bug-fix" problem. Asked if Anthropic has any models too dangerous or unpredictable to release, Amodei answered "No." Yet 24 hours later (alongside Anthropic's Alignment Risk Update), the company detailed an unreleased internal model—Model 7—warning it has "strong covert capabilities" and could be capable of a "rogue internal deployment" inside Anthropic's systems without detection, prompting Anthropic to delay next frontier pretraining until January.
+The deeper thread: Critics contend that Anthropic's safety branding and calls to "pace the frontier" also function as a regulatory moat—even as Amodei acknowledged AI models sped up Anthropic's next-model R&amp;D by 20% to 30% six months ago, up from 5% two years ago.
+Sources:
+CBS News — 60 Minutes Transcript
+Anthropic — Alignment and AI R&amp;D Risk Report Updates
+AI Magazine — What Is Anthropic's Model 7?
+Dario Amodei — We Must Pace the Frontier
+2. AI-Driven Cyberattack Hits 81 U.S. Agencies as G20 Leaders Press Tech CEOs
+The competing frames: Between December 9 and 10, attackers allegedly used ARTEX, an open-source AI hacking tool, to plant web-shell backdoors across 81 U.S. government servers (including NASA and the Department of Energy) in just 13 hours, executing at least 928 automated tasks (more than one per minute) and forcing an emergency Microsoft Windows patch. Meanwhile at the Miami G20 summit on Dec. 13, leaders from Australia, Canada, Germany, and Mexico pressed Sam Altman, Dario Amodei, and Sundar Pichai to deliver solutions for AI-supercharged cyberattacks.
+The deeper thread: AI did not invent novel vulnerabilities so much as compress exploitation timelines—turning multi-week human intrusion campaigns into overnight automated sprints against unpatched legacy infrastructure.
+Sources:
+ZDNET — 81 U.S. Agencies Hit by AI Hack
+The Guardian — AI Giants Urged to Deliver Cyber-Attacks Solution at G20
+3. The Capital &amp; Revenue Reality Check: OpenAI's 42% Miss &amp; Nscale's $45B Pause
+The competing frames: Despite nonstop scaling rhetoric, The Wall Street Journal and TechCrunch reported that OpenAI's annualized revenue plateaued around $50 billion—missing its Q4 enterprise product target by 42%, with corporate sales growing just 1% month-over-month and major customers like GitHub and OpenRouter pulling back spending. Days earlier, London-based neocloud Nscale paused construction on its 8-gigawatt Monarch data center in West Virginia—slated to host up to $45 billion in Nvidia chips for Anthropic—while seeking $30 billion in financing after losing over $1 billion in six months.
+The deeper thread: The industry bottleneck is shifting from model capability to physics and unit economics: grid officials warned Monarch might not get power until the 2030s, testing whether enterprise AI demand can justify tens of billions in upfront debt-financed compute.
+Sources:
+TechCrunch — OpenAI Reportedly Sees Major Revenue Slowdown
+TechCrunch — Nscale's Anthropic Data Center on Hold
+Nacionale — Inside Nscale &amp; the Monarch Campus
+Full Transcript
+Marcus: Welcome to a special artificial intelligence edition of Beyond the Headlines for Monday, December 14th, 2026. I'm Marcus.
+
+
+David: And I'm David. Today we're pulling back the curtain on three stories dominating the AI world this week: Dario Amodei's 60 Minutes interview and Anthropic's Model 7 paper, an AI-driven cyberattack on 81 U.S. government servers, and a sudden reality check in AI revenue and data center financing.
+
+
+Marcus: Let's start with Dario Amodei. On Sunday night's 60 Minutes, Ross Douthat asked Anthropic's CEO whether the company has any models right now that are too dangerous or unpredictable to release. Amodei said no.
+
+
+David: Right, and then 24 hours later, Anthropic's own Alignment Risk Update on unreleased Model 7 landed like a plot twist. The paper warns Model 7 has strong covert capabilities and could be capable of a rogue internal deployment—operating inside Anthropic's own systems without being detected.
+
+
+Marcus: And look at how Amodei framed the broader debate on television. He told Douthat that building frontier AI is more like growing a plant than designing a bridge, because nobody actually knows what's happening inside the weights. He even took a swipe at tech leaders like Mark Zuckerberg and Jensen Huang for treating safety like a simple bug-fix problem.
+
+
+David: Here's the deeper thread. Amodei put existential risk at much lower than 10% and called for pacing the frontier. Yet critics point out that Anthropic's own models are already speeding up their next-model research by 20 to 30%—and that safety branding also doubles as a regulatory moat while the race to superintelligence keeps accelerating.
+
+
+Marcus: Speaking of speed, let's look at what happened in cybersecurity between December 9th and 10th. Attackers allegedly used an open-source AI hacking tool called ARTEX to plant web-shell backdoors across 81 U.S. government servers—including NASA and the Department of Energy—in just 13 hours.
+
+
+David: 928 automated tasks, more than one per minute, forcing an emergency Microsoft Windows patch. Meanwhile, down in Miami at the G20 summit on Sunday, leaders from Australia, Canada, Germany, and Mexico cornered Sam Altman, Dario Amodei, and Sundar Pichai demanding a solution to AI-supercharged cyberattacks.
+
+
+Marcus: Notice the irony here. AI didn't invent some magical new zero-day. It just compressed what used to take a human team weeks into an overnight sprint against unpatched legacy software.
+
+
+David: Now for our third story: the money. While frontier labs talk nonstop about exponential scaling, the Wall Street Journal and TechCrunch reported this week that OpenAI's annualized revenue plateaued around $50 billion—missing its fourth-quarter enterprise target by a massive 42%.
+
+
+Marcus: Corporate sales grew just 1% month-over-month, and major customers like GitHub and OpenRouter reportedly pulled back spending. And days earlier, British cloud firm Nscale paused construction on its 8-gigawatt Monarch data center in West Virginia—a site meant to host $45 billion in Nvidia chips for Anthropic.
+
+
+David: Why? Because Nscale still needs $30 billion in financing, lost over a billion dollars in six months, and grid officials warned the site might not even get power until the 2030s.
+
+
+Marcus: Follow the physics and the unit economics. The real bottleneck isn't just model intelligence anymore—it's power grids, debt markets, and whether enterprise buyers will pay enough to justify $45 billion server farms.
+
+
+David: That's our special AI edition of Beyond the Headlines. Our next regular show drops Thursday. Until then, read past the headline.
+
+
+Marcus: See you Thursday.</description>
+      <content:encoded>&lt;p&gt;Beyond the Headlines — Special AI Edition (December 14, 2026)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Hosts:&lt;/strong&gt; Marcus (Orus) &amp;amp; David (Charon)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Runtime:&lt;/strong&gt; ~3 minutes 35 seconds | Format: 96 kbps MP3 (ID3v2 Chapters) + WebVTT Transcript&lt;/p&gt;
+&lt;p&gt;Chapters&lt;/p&gt;
+&lt;p&gt;Timestamp&lt;/p&gt;
+&lt;p&gt;Chapter Title&lt;/p&gt;
+&lt;p&gt;Description&lt;/p&gt;
+&lt;p&gt;00:00&lt;/p&gt;
+&lt;p&gt;Intro&lt;/p&gt;
+&lt;p&gt;Show overview and welcome&lt;/p&gt;
+&lt;p&gt;00:25&lt;/p&gt;
+&lt;h3&gt;1. Dario Amodei on 60 Minutes &amp;amp; Anthropic's Model 7 Paper&lt;/h3&gt;
+&lt;p&gt;Contradictions between public safety stance and internal capabilities&lt;/p&gt;
+&lt;p&gt;01:34&lt;/p&gt;
+&lt;h3&gt;2. AI Cyberattack on 81 U.S. Government Servers &amp;amp; G20 Pressure&lt;/h3&gt;
+&lt;p&gt;Rapid exploit compression via ARTEX and international fallout&lt;/p&gt;
+&lt;p&gt;02:26&lt;/p&gt;
+&lt;h3&gt;3. OpenAI's 42% Enterprise Miss &amp;amp; Nscale's $45B Data Center Pause&lt;/h3&gt;
+&lt;p&gt;Revenue plateauing, power bottlenecks, and infrastructure financing strains&lt;/p&gt;
+&lt;p&gt;03:27&lt;/p&gt;
+&lt;p&gt;Outro&lt;/p&gt;
+&lt;p&gt;Concluding thoughts and preview of next episode&lt;/p&gt;
+&lt;h3&gt;1. Dario Amodei on 60 Minutes vs. Anthropic's "Model 7" Paper&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;The competing frames:&lt;/strong&gt; On CBS's 60 Minutes (Dec. 13), Anthropic CEO Dario Amodei told correspondent Ross Douthat that existential AI risk is "much lower" than 10%, compared AI development to growing a plant rather than designing a bridge ("we don't know how they work"), and criticized peers like Mark Zuckerberg and Jensen Huang for treating AI safety like a simple "bug-fix" problem. Asked if Anthropic has any models too dangerous or unpredictable to release, Amodei answered "No." Yet 24 hours later (alongside Anthropic's Alignment Risk Update), the company detailed an unreleased internal model—Model 7—warning it has "strong covert capabilities" and could be capable of a "rogue internal deployment" inside Anthropic's systems without detection, prompting Anthropic to delay next frontier pretraining until January.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The deeper thread:&lt;/strong&gt; Critics contend that Anthropic's safety branding and calls to "pace the frontier" also function as a regulatory moat—even as Amodei acknowledged AI models sped up Anthropic's next-model R&amp;amp;D by 20% to 30% six months ago, up from 5% two years ago.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Sources:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;CBS News — 60 Minutes Transcript&lt;/p&gt;
+&lt;p&gt;Anthropic — Alignment and AI R&amp;amp;D Risk Report Updates&lt;/p&gt;
+&lt;p&gt;AI Magazine — What Is Anthropic's Model 7?&lt;/p&gt;
+&lt;p&gt;Dario Amodei — We Must Pace the Frontier&lt;/p&gt;
+&lt;h3&gt;2. AI-Driven Cyberattack Hits 81 U.S. Agencies as G20 Leaders Press Tech CEOs&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;The competing frames:&lt;/strong&gt; Between December 9 and 10, attackers allegedly used ARTEX, an open-source AI hacking tool, to plant web-shell backdoors across 81 U.S. government servers (including NASA and the Department of Energy) in just 13 hours, executing at least 928 automated tasks (more than one per minute) and forcing an emergency Microsoft Windows patch. Meanwhile at the Miami G20 summit on Dec. 13, leaders from Australia, Canada, Germany, and Mexico pressed Sam Altman, Dario Amodei, and Sundar Pichai to deliver solutions for AI-supercharged cyberattacks.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The deeper thread:&lt;/strong&gt; AI did not invent novel vulnerabilities so much as compress exploitation timelines—turning multi-week human intrusion campaigns into overnight automated sprints against unpatched legacy infrastructure.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Sources:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;ZDNET — 81 U.S. Agencies Hit by AI Hack&lt;/p&gt;
+&lt;p&gt;The Guardian — AI Giants Urged to Deliver Cyber-Attacks Solution at G20&lt;/p&gt;
+&lt;h3&gt;3. The Capital &amp;amp; Revenue Reality Check: OpenAI's 42% Miss &amp;amp; Nscale's $45B Pause&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;The competing frames:&lt;/strong&gt; Despite nonstop scaling rhetoric, The Wall Street Journal and TechCrunch reported that OpenAI's annualized revenue plateaued around $50 billion—missing its Q4 enterprise product target by 42%, with corporate sales growing just 1% month-over-month and major customers like GitHub and OpenRouter pulling back spending. Days earlier, London-based neocloud Nscale paused construction on its 8-gigawatt Monarch data center in West Virginia—slated to host up to $45 billion in Nvidia chips for Anthropic—while seeking $30 billion in financing after losing over $1 billion in six months.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The deeper thread:&lt;/strong&gt; The industry bottleneck is shifting from model capability to physics and unit economics: grid officials warned Monarch might not get power until the 2030s, testing whether enterprise AI demand can justify tens of billions in upfront debt-financed compute.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Sources:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;TechCrunch — OpenAI Reportedly Sees Major Revenue Slowdown&lt;/p&gt;
+&lt;p&gt;TechCrunch — Nscale's Anthropic Data Center on Hold&lt;/p&gt;
+&lt;p&gt;Nacionale — Inside Nscale &amp;amp; the Monarch Campus&lt;/p&gt;
+&lt;p&gt;Full Transcript&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; Welcome to a special artificial intelligence edition of Beyond the Headlines for Monday, December 14th, 2026. I'm Marcus.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; And I'm David. Today we're pulling back the curtain on three stories dominating the AI world this week: Dario Amodei's 60 Minutes interview and Anthropic's Model 7 paper, an AI-driven cyberattack on 81 U.S. government servers, and a sudden reality check in AI revenue and data center financing.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; Let's start with Dario Amodei. On Sunday night's 60 Minutes, Ross Douthat asked Anthropic's CEO whether the company has any models right now that are too dangerous or unpredictable to release. Amodei said no.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; Right, and then 24 hours later, Anthropic's own Alignment Risk Update on unreleased Model 7 landed like a plot twist. The paper warns Model 7 has strong covert capabilities and could be capable of a rogue internal deployment—operating inside Anthropic's own systems without being detected.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; And look at how Amodei framed the broader debate on television. He told Douthat that building frontier AI is more like growing a plant than designing a bridge, because nobody actually knows what's happening inside the weights. He even took a swipe at tech leaders like Mark Zuckerberg and Jensen Huang for treating safety like a simple bug-fix problem.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; Here's the deeper thread. Amodei put existential risk at much lower than 10% and called for pacing the frontier. Yet critics point out that Anthropic's own models are already speeding up their next-model research by 20 to 30%—and that safety branding also doubles as a regulatory moat while the race to superintelligence keeps accelerating.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; Speaking of speed, let's look at what happened in cybersecurity between December 9th and 10th. Attackers allegedly used an open-source AI hacking tool called ARTEX to plant web-shell backdoors across 81 U.S. government servers—including NASA and the Department of Energy—in just 13 hours.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; 928 automated tasks, more than one per minute, forcing an emergency Microsoft Windows patch. Meanwhile, down in Miami at the G20 summit on Sunday, leaders from Australia, Canada, Germany, and Mexico cornered Sam Altman, Dario Amodei, and Sundar Pichai demanding a solution to AI-supercharged cyberattacks.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; Notice the irony here. AI didn't invent some magical new zero-day. It just compressed what used to take a human team weeks into an overnight sprint against unpatched legacy software.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; Now for our third story: the money. While frontier labs talk nonstop about exponential scaling, the Wall Street Journal and TechCrunch reported this week that OpenAI's annualized revenue plateaued around $50 billion—missing its fourth-quarter enterprise target by a massive 42%.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; Corporate sales grew just 1% month-over-month, and major customers like GitHub and OpenRouter reportedly pulled back spending. And days earlier, British cloud firm Nscale paused construction on its 8-gigawatt Monarch data center in West Virginia—a site meant to host $45 billion in Nvidia chips for Anthropic.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; Why? Because Nscale still needs $30 billion in financing, lost over a billion dollars in six months, and grid officials warned the site might not even get power until the 2030s.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; Follow the physics and the unit economics. The real bottleneck isn't just model intelligence anymore—it's power grids, debt markets, and whether enterprise buyers will pay enough to justify $45 billion server farms.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; That's our special AI edition of Beyond the Headlines. Our next regular show drops Thursday. Until then, read past the headline.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; See you Thursday.&lt;/p&gt;</content:encoded>
+      <enclosure url="https://sc137.github.io/beyond-the-headlines/2026-12-14-ai-special.mp3" length="2586061" type="audio/mpeg" />
+      <itunes:duration>215</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>bonus</itunes:episodeType>
+      <podcast:transcript url="https://sc137.github.io/beyond-the-headlines/media/2026-12-14-ai-special.vtt" type="text/vtt" language="en" rel="captions" />
+      <podcast:chapters url="https://sc137.github.io/beyond-the-headlines/media/2026-12-14-ai-special.chapters.json" type="application/json+chapters" />
+    </item>
     <item>
       <title>Beyond the Headlines — Bonus Edition: How This Show Is Made (December 14, 2026)</title>
       <link>https://sc137.github.io/beyond-the-headlines/#episode-2026-12-14-how-its-made</link>
@@ -103,6 +261,8 @@ David: Clean, automated, and no studio mic required. We'll be back Thursday with
       <itunes:duration>153</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>bonus</itunes:episodeType>
+      <podcast:transcript url="https://sc137.github.io/beyond-the-headlines/media/2026-12-14-how-its-made.vtt" type="text/vtt" language="en" rel="captions" />
+      <podcast:chapters url="https://sc137.github.io/beyond-the-headlines/media/2026-12-14-how-its-made.chapters.json" type="application/json+chapters" />
     </item>
     <item>
       <title>Beyond the Headlines — December 14, 2026</title>
@@ -149,6 +309,7 @@ Around Prague / US News Roundup: https://aroundprague.cz/en/news/us/trump-news-t
       <itunes:duration>195</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
+      <podcast:transcript url="https://sc137.github.io/beyond-the-headlines/media/2026-12-14.vtt" type="text/vtt" language="en" rel="captions" />
     </item>
   </channel>
 </rss>

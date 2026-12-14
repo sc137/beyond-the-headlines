@@ -1,0 +1,25 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0.0,
+      "title": "Intro"
+    },
+    {
+      "startTime": 25.184,
+      "title": "1. Dario Amodei on 60 Minutes & Anthropic's Model 7 Paper"
+    },
+    {
+      "startTime": 94.129,
+      "title": "2. AI Cyberattack on 81 U.S. Servers & G20 Pressure"
+    },
+    {
+      "startTime": 145.645,
+      "title": "3. OpenAI's 42% Enterprise Miss & Nscale's $45B Data Center Pause"
+    },
+    {
+      "startTime": 206.776,
+      "title": "Outro"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:12.000
+<v Marcus>Welcome to a special artificial intelligence edition of Beyond the Headlines for Monday, December fourteenth, twenty twenty-six. I'm Marcus.</v>
+
+00:00:12.200 --> 00:00:24.724
+<v David>And I'm David. Today we're pulling back the curtain on three stories dominating the AI world this week: Dario Amodei's 60 Minutes interview and Anthropic's Model 7 paper, an AI-driven cyberattack on 81 U.S. government servers, and a sudden reality check in AI revenue and data center financing.</v>
+
+00:00:25.184 --> 00:00:35.403
+<v Marcus>Let's start with Dario Amodei. On Sunday night's 60 Minutes, Ross Douthat asked Anthropic's CEO whether the company has any models right now that are too dangerous or unpredictable to release. Amodei said no.</v>
+
+00:00:35.954 --> 00:00:53.571
+<v David>Right, and then 24 hours later, Anthropic's own Alignment Risk Update on unreleased Model 7 landed like a plot twist. The paper warns Model 7 has strong covert capabilities and could be capable of a rogue internal deployment—operating inside Anthropic's own systems without being detected.</v>
+
+00:00:54.021 --> 00:01:11.886
+<v Marcus>And look at how Amodei framed the broader debate on television. He told Douthat that building frontier AI is more like growing a plant than designing a bridge, because nobody actually knows what's happening inside the weights. He even took a swipe at tech leaders like Mark Zuckerberg and Jensen Huang for treating safety like a simple bug-fix problem.</v>
+
+00:01:12.524 --> 00:01:33.570
+<v David>Here's the deeper thread. Amodei put existential risk at much lower than 10% and called for pacing the frontier. Yet critics point out that Anthropic's own models are already speeding up their next-model research by 20 to 30%—and that safety branding also doubles as a regulatory moat while the race to superintelligence keeps accelerating.</v>
+
+00:01:34.129 --> 00:01:51.886
+<v Marcus>Speaking of speed, let's look at what happened in cybersecurity between December 9th and 10th. Attackers allegedly used an open-source AI hacking tool called ARTEX to plant web-shell backdoors across 81 U.S. government servers—including NASA and the Department of Energy—in just 13 hours.</v>
+
+00:01:52.524 --> 00:02:13.051
+<v David>928 automated tasks, more than one per minute, forcing an emergency Microsoft Windows patch. Meanwhile, down in Miami at the G20 summit on Sunday, leaders from Australia, Canada, Germany, and Mexico cornered Sam Altman, Dario Amodei, and Sundar Pichai demanding a solution to AI-supercharged cyberattacks.</v>
+
+00:02:13.676 --> 00:02:25.121
+<v Marcus>Notice the irony here. AI didn't invent some magical new zero-day. It just compressed what used to take a human team weeks into an overnight sprint against unpatched legacy software.</v>
+
+00:02:25.645 --> 00:02:42.446
+<v David>Now for our third story: the money. While frontier labs talk nonstop about exponential scaling, the Wall Street Journal and TechCrunch reported this week that OpenAI's annualized revenue plateaued around $50 billion—missing its fourth-quarter enterprise target by a massive 42%.</v>
+
+00:02:43.191 --> 00:03:03.690
+<v Marcus>Corporate sales grew just 1% month-over-month, and major customers like GitHub and OpenRouter reportedly pulled back spending. And days earlier, British cloud firm Nscale paused construction on its 8-gigawatt Monarch data center in West Virginia—a site meant to host $45 billion in Nvidia chips for Anthropic.</v>
+
+00:03:04.355 --> 00:03:15.000
+<v David>Why? Because Nscale still needs $30 billion in financing, lost over a billion dollars in six months, and grid officials warned the site might not even get power until the 2030s.</v>
+
+00:03:15.400 --> 00:03:26.266
+<v Marcus>Follow the physics and the unit economics. The real bottleneck isn't just model intelligence anymore—it's power grids, debt markets, and whether enterprise buyers will pay enough to justify $45 billion server farms.</v>
+
+00:03:26.776 --> 00:03:34.061
+<v David>That's our special AI edition of Beyond the Headlines. Our next regular show drops Thursday. Until then, read past the headline.</v>
+
+00:03:34.632 --> 00:03:35.370
+<v Marcus>See you Thursday.</v>
