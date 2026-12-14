@@ -33,8 +33,9 @@ def notes_html(notes):
         line = re.sub(r'^#{1,6}\s+', '', line)
         line = escape(line, quote=False)
         line = re.sub(r'https?://[^\s<>"]+', lambda m: '<a href="' + m[0] + '">' + m[0] + '</a>', line)
-        line = re.sub(r'^([^<:]{1,40}:)(?= |$)', r'<strong>\1</strong>', line)
         tag = 'h3' if re.match(r'^\d+[.)] ', line) else 'p'
+        if tag == "p":
+            line = re.sub(r'^([^<:]{1,40}:)(?= |$)', r'<strong>\1</strong>', line)
         parts.append(f'<{tag}>{line}</{tag}>')
     return '\n'.join(parts)
 
