@@ -16,6 +16,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 
+from episode_media import public_files, write_media
 from publish import SITE, apple, episode_date, update
 
 API = "https://www.googleapis.com/drive/v3/files"
@@ -69,7 +70,9 @@ def pairs(files,today):
     for f in files:
         name = f['name']
         stem, ext = os.path.splitext(name)
-        if f['mimeType']==DOC:
+        if ext.lower()=='.vtt' and not f['mimeType'].startswith('application/vnd.google-apps.'):
+            kind='captions'
+        elif f['mimeType']==DOC:
             if ext.lower() not in ('.md','.txt'): stem=name
             kind='notes'
         elif ext.lower()=='.mp3' and f['mimeType'] in ('audio/mpeg','audio/mp3','application/octet-stream'):
@@ -94,11 +97,14 @@ def pairs(files,today):
         if len(g['audio'])!=1 or len(g['notes'])!=1 or g['audio'][0][0]!=g['notes'][0][0]:
             print(f'::warning::Skipped incomplete or ambiguous episode {key}')
             continue
-        complete[key]=(g['audio'][0][1],g['notes'][0][1])
+        vtts=[f for name,f in g['captions'] if name==g['audio'][0][0]]
+        if len(vtts)>1:
+            raise ValueError('Ambiguous VTT files for '+key)
+        complete[key]=(g['audio'][0][1],g['notes'][0][1],vtts[0] if vtts else None)
     return complete
 
 def fetch_pair(pair, path):
-    mp,doc=pair
+    mp,doc,vtt=pair
     size=int(mp['size'])
     if not 0<size<=LIMIT: raise ValueError('Invalid MP3 size')
     data=get('/'+mp['id'],limit=size,alt='media')
@@ -117,14 +123,19 @@ def fetch_pair(pair, path):
         raise ValueError('Missing or unpublished notes')
     if len(notes.splitlines())<2:
         raise ValueError('Expected a title and show notes')
-    return notes
+    raw_vtt=None
+    if vtt is not None:
+        raw_vtt=get('/'+vtt['id'],alt='media')
+        if len(raw_vtt)!=int(vtt['size']) or hashlib.md5(raw_vtt).hexdigest()!=vtt['md5Checksum']:
+            raise ValueError('WebVTT checksum mismatch')
+    return notes,raw_vtt
 
 def seconds(path):
     duration=subprocess.check_output(['ffprobe','-v','error','-f','mp3','-show_entries',
         'format=duration','-of','csv=p=0',str(path)],text=True)
     subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-f','mp3','-i',str(path),
         '-map','0:a:0','-f','null','-'],check=True)
-    return round(float(duration))
+    return float(duration)
 
 def validate():
     items=ET.parse('feed.xml').findall('channel/item')
@@ -160,14 +171,19 @@ def sync():
     with tempfile.TemporaryDirectory() as tmp:
         for key in sorted(k for k in ready if k[:10]>=cutoff):
             path=Path(tmp)/(key+'.mp3')
-            notes=fetch_pair(ready[key],path)
+            notes,raw_vtt=fetch_pair(ready[key],path)
             duration=seconds(path)
             print(f'Checked {key}, {duration}s, Drive checksum and MP3 decode passed.')
-            update(key,path,notes,duration,now)
+            write_media(key,path,notes,duration,raw_vtt)
+            update(key,path,notes,round(duration),now)
     versions=lambda fs: sorted((f['id'],f.get('version')) for f in fs)
     if versions(files)!=versions(folder_files()):
         raise RuntimeError('Drive changed during the run. Retry to publish a consistent snapshot.')
     after=validate()
+    for path in Path('media').glob('*'):
+        if path.name.endswith(('.vtt','.chapters.json')) and path.name.split('.')[0] not in after:
+            episode_date(path.name.split('.')[0])
+            path.unlink()
     for key in before.keys() & after.keys():
         if before[key]!=after[key]: raise ValueError('Unexpected ID or publication date change')
     if before.keys()-after.keys() and len(after)!=10:
@@ -178,7 +194,11 @@ def stage():
     keys=validate()
     dest=Path('_site')
     dest.mkdir(exist_ok=True)
-    for name in ['index.html','style.css','cover.jpg','feed.xml']+[k+'.mp3' for k in keys]:
+    (dest/'media').mkdir(exist_ok=True)
+    for item,key in zip(ET.parse('feed.xml').findall('channel/item'),keys):
+        for file in public_files(item,key,SITE):
+            shutil.copyfile(file,dest/file)
+    for name in ['player.js','index.html','style.css','cover.jpg','feed.xml']+[k+'.mp3' for k in keys]:
         shutil.copyfile(name,dest/name)
 
 if __name__=='__main__':

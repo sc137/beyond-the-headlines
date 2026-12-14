@@ -1,0 +1,26 @@
+import unittest
+from datetime import date
+from episode_media import captions, note_chapters
+from sync_drive import pairs
+
+class MediaTests(unittest.TestCase):
+    def test_cues(self):
+        raw=b'WEBVTT\n\n1\n00:00:00.000 --> 00:00:01.200\n<v David>Sample &amp; test</v>\n'
+        self.assertEqual(captions(raw,2),[(0.0,1.2,'David: Sample & test')])
+        for broken in (b'Not WebVTT',raw.replace(b'01.200',b'15.000'),raw.replace(b'-->',b'->')):
+            with self.assertRaises(ValueError): captions(broken,2)
+
+    def test_chapters(self):
+        rows=note_chapters("Chapters\n00:00 — Opening\n01:05 — Next\nFull Transcript\n00:05 — Speech")
+        self.assertEqual(rows,[{'startTime':0,'title':'Opening'},{'startTime':65,'title':'Next'}])
+        self.assertEqual(note_chapters('Full Transcript\n01:00 — Something'),[])
+
+    def test_pairing(self):
+        stem='deconstructed_brief_2026_12_14'
+        files=[dict(name=stem+suf+ext,mimeType=mime) for suf in ('','_how_its_made')
+               for ext,mime in [('.mp3','audio/mpeg'),('.md','text/plain')]]
+        vtt=dict(name=stem+'_how_its_made.vtt',mimeType='text/vtt')
+        found=pairs(files+[vtt],date(2026,12,14))
+        self.assertIsNone(found['2026-12-14'][2])
+        self.assertEqual(found['2026-12-14-how-its-made'][2],vtt)
+        with self.assertRaises(ValueError): pairs(files+[vtt,vtt],date(2026,12,14))

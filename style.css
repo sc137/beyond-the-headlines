@@ -21,3 +21,16 @@ details{max-width:76ch;margin-top:1.2rem}
 summary{cursor:pointer;font-weight:650}
 details a{font-size:.95rem}
 @media(max-width:720px){section{grid-template-columns:1fr;gap:1.35rem}img{max-width:24rem}main{width:min(100% - 2rem,36rem)}}
+
+.chapters,.transcript{max-width:100%}
+details[open] summary{margin-bottom:.6rem}
+article button[data-time]{width:100%;text-align:left;font:inherit;line-height:1.5;
+  display:grid;grid-template-columns:4.8rem 1fr;gap:.6rem;background:transparent;
+  color:#dce6ef;cursor:pointer;border:0;border-top:1px solid #324454;padding:.85rem .5rem}
+article button time{font-variant-numeric:tabular-nums;color:#ffc06e;font-weight:650}
+article button span{overflow-wrap:anywhere}
+article button:hover,article button[aria-current]{background:#172f43;color:#fff}
+article button[aria-current]{box-shadow:inset 3px 0 #ffb657}
+article :focus-visible{outline:2px solid #ffca82;outline-offset:-2px}
+.cues{margin-top:1rem}
+@media(max-width:530px){article button[data-time]{font-size:1rem;grid-template-columns:3.5rem 1fr;padding:.8rem .35rem}}

@@ -6,7 +6,7 @@ on:
       timezone: America/Los_Angeles
   push:
     branches: [main]
-    paths: ['index.html', 'style.css', 'feed.xml', 'cover.jpg', '*.mp3']
+    paths: ['index.html', 'style.css', 'feed.xml', 'cover.jpg', '*.mp3', 'player.js', 'media/*.vtt', 'media/*.json']
 
 permissions: {}
 concurrency:
@@ -42,6 +42,10 @@ jobs:
           access_token_lifetime: 900s
           create_credentials_file: false
           export_environment_variables: false
+      - name: Check transcript and chapter support
+        run: |
+          node --check player.js
+          python3 -m unittest test_media
       - name: Validate episodes and prepare public files
         env:
           DRIVE_TOKEN: ${{ steps.auth.outputs.access_token }}
@@ -51,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- feed.xml index.html ':(glob)????-??-??*.mp3'
+          git add -A -- feed.xml index.html media/ ':(glob)????-??-??*.mp3'
           if git diff --cached --quiet; then
             echo "No podcast changes. No commit needed."
           else

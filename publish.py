@@ -6,6 +6,7 @@ from pathlib import Path
 import argparse, re, shutil, uuid
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
+from episode_media import attach, controls, media_path
 
 SITE = "https://sc137.github.io/beyond-the-headlines/"
 TITLE = "Beyond the Headlines"
@@ -71,18 +72,21 @@ def page(items):
     for key, item in items:
         seconds = int(item.findtext(apple('duration')))
         stamp = escape(item.findtext('title').removeprefix(TITLE+' — '))
+        track,chapter_html,web_notes,transcript=controls(key,item,notes_html)
         cards.append(f'''<article id="episode-{key}">
 <header><h2>{stamp}</h2><span>{seconds//60}:{seconds%60:02d}</span></header>
-<audio controls preload="none" aria-label="Play {stamp}" src="{key}.mp3"></audio>
+<audio controls preload="none" aria-label="Play {stamp}" src="{key}.mp3">{track}</audio>
 <a href="{key}.mp3" download>Download MP3</a>
+{chapter_html}
+{transcript}
 <details{' open' if not cards else ''}><summary>Show notes and sources</summary>
-{item.findtext('{'+CONTENT+'}encoded')}</details></article>''')
+{web_notes}</details></article>''')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{TITLE} | AI Tools managed by Sable Cantus</title><meta name="description" content="{escape(INTRO)}">
 <link rel="alternate" type="application/rss+xml" href="feed.xml" title="{TITLE}">
-<link rel="icon" href="cover.jpg"><link rel="stylesheet" href="style.css"></head>
+<link rel="icon" href="cover.jpg"><link rel="stylesheet" href="style.css"><script defer src="player.js"></script></head>
 <body><main><section><img src="cover.jpg" width="640" height="640" alt="Robot journalist at a newsroom microphone">
 <div><small>NEWS COMMENTARY</small><h1>{TITLE}</h1>
 <strong>{AUTHOR}</strong><p>{INTRO}</p>
@@ -124,6 +128,7 @@ def update(key, audio, notes, duration, now):
     add(ep,apple('duration'),str(duration))
     add(ep,apple('explicit'),'false')
     add(ep,apple('episodeType'),'bonus' if bonus else 'full')
+    attach(ep,key,SITE)
     entries[key] = ep
     keep = sorted(entries,key=lambda k: (parsedate_to_datetime(entries[k].findtext('pubDate')),k),reverse=True)[:10]
     if key not in keep: return
@@ -140,6 +145,7 @@ def update(key, audio, notes, duration, now):
     for expired in sorted(set(current)-set(keep)):
         print('Remove from published files:',expired+'.mp3')
         Path(expired+'.mp3').unlink(missing_ok=True)
+        for ext in ('vtt','chapters.json'): media_path(expired,ext).unlink(missing_ok=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('day',help='YYYY-MM-DD for regular episodes or YYYY-MM-DD-slug for bonuses')
