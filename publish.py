@@ -78,9 +78,9 @@ def page(items):
 <audio controls preload="none" aria-label="Play {stamp}" src="{key}.mp3">{track}</audio>
 <a href="{key}.mp3" download>Download MP3</a>
 {chapter_html}
-{transcript}
-<details{' open' if not cards else ''}><summary>Show notes and sources</summary>
-{web_notes}</details></article>''')
+<details{' open' if not cards else ''}><summary>Show notes</summary>
+{web_notes}</details>
+{transcript}</article>''')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

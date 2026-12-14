@@ -33,3 +33,16 @@ class MediaTests(unittest.TestCase):
         from sync_drive import linked_sources
         self.assertEqual(linked_sources('News\nFull Transcript\nHi','[News](https://example.com/a)'),
                          'News — https://example.com/a\n\nFull Transcript\nHi')
+
+    def test_player_order(self):
+        from publish import page, ET
+        from pathlib import Path
+        items=ET.parse('feed.xml').findall('channel/item')
+        entries=[(i.find('enclosure').get('url').split('/')[-1][:-4],i) for i in items]
+        for html in (page(entries),Path('index.html').read_text(encoding='utf-8')):
+            for article in html.split('<article ')[1:]:
+                notes=article.index('<summary>Show notes</summary>')
+                chapters=article.find('<summary>Chapters</summary>')
+                transcript=article.find('<summary>Transcript</summary>')
+                self.assertLess(chapters,notes)
+                if transcript!=-1: self.assertGreater(transcript,notes)
