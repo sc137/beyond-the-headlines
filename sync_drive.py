@@ -16,7 +16,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 
-from publish import SITE, TITLE, apple, episode_date, update
+from publish import SITE, apple, episode_date, update
 
 API = "https://www.googleapis.com/drive/v3/files"
 # Verify the designated folder without putting a private Drive URL in the public repo.
@@ -110,6 +110,9 @@ def fetch_pair(pair, path):
     else:
         raw=get('/'+doc['id'],alt='media')
     notes='\n'.join(raw.decode('utf-8-sig').splitlines()).strip()
+    if doc['mimeType']==DOC:
+        # Docs adds asterisks and indentation for native list items in its text export.
+        notes=re.sub(r'(?m)^[ \t]*\* [ \t]*', '', notes)
     if not notes or re.match(r'(?i)^(?:#+\s*)?(?:draft|private|unpublished)\b',notes):
         raise ValueError('Missing or unpublished notes')
     if len(notes.splitlines())<2:
