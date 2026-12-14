@@ -27,6 +27,12 @@
 Hosts: Marcus (Orus) &amp; David (Charon)
 Schedule: Twice weekly (Sundays &amp; Thursdays, daytime)
 Runtime: ~2 minutes 33 seconds | Format: 96 kbps MP3 + Markdown Shownotes
+Chapters
+00:00 — Intro: Turning the Microscope on Ourselves
+00:31 — 1. How Episodes Are Sourced
+01:05 — 2. How the Transcript &amp; Shownotes Are Generated
+01:43 — 3. How the Voices &amp; Audio Are Created
+02:17 — Drive &amp; RSS Handoff / Outro
 1. How Episodes Are Sourced
 Cadence &amp; Scope: Each Sunday and Thursday, the automated workflow searches for the top 3 to 4 major U.S. and global political news stories from the preceding 3 to 4 days.
 Perspective Diversity: Rather than relying on a single wire service or outlet, sourcing cross-references mainstream reporting, conservative and progressive commentary, international press, and primary government or legal records.
@@ -40,11 +46,32 @@ Written for the Ear: Scripts are formatted in plain prose with numbers, dates, a
 3. How the Voices &amp; Audio Are Created
 Multi-Speaker Neural TTS: The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices—Orus for Marcus and Charon for David—with conversational pacing and natural inflection.
 Audio Encoding &amp; Delivery: The TTS engine outputs a 24 kHz mono WAV file, which is then transcoded via FFmpeg into a compact 96 kbps MP3 (deconstructed_brief_YYYY_MM_DD.mp3).
-Drive &amp; RSS Handoff: Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.</description>
+Drive &amp; RSS Handoff: Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.
+
+
+Full Transcript
+Marcus: Welcome to a quick bonus edition of The Deconstructed Brief. I'm Marcus.
+David: And I'm David. Usually we're here pulling apart the headlines, comparing how different outlets spin the same story, and chasing the longer threads underneath.
+Marcus: But today we're turning the microscope on ourselves. A few listeners—well, our producer, really—asked how this show actually gets made, from raw news all the way to the audio file landing in your podcast app.
+David: It's a three-step pipeline, and it runs twice a week on Sundays and Thursdays. Let's start with sourcing.
+Marcus: Step one is casting a wide net. For every regular episode, the system pulls the top three or four major United States and global political stories from the previous few days. And the key here is perspective diversity. It doesn't just grab one wire service and call it a day.
+David: Right. It cross-references mainstream outlets, conservative and progressive commentary, international reporting, and primary government or legal records. The goal isn't to average them out into a bland summary—it's to put the competing frames side by side. Who is emphasizing what, what incentives are driving the framing, and what's actually verified versus rumor or spin.
+Marcus: Which brings us to step two: generating the written breakdown and the transcript. First, all of that research gets distilled into complete shownotes—a structured Markdown document saved straight to Google Drive with each story's competing frames, the deeper multi-month thread, and clickable source links.
+David: From there, those exact breakdowns get adapted into a conversational script—usually around five hundred to six hundred and fifty words—written specifically for the ear. Numbers, dates, and acronyms are spelled out phonetically so nobody stumbles over an abbreviation, and the prose is structured turn by turn between you and me so it feels like a real back-and-forth rather than a robot reading bullet points.
+Marcus: And that leads to step three: how our voices are created. The finalized script goes into a multi-speaker neural text-to-speech engine. It assigns two distinct prebuilt male voices—Orus for me, and Charon for David—and generates the full dialogue in a single pass, matching conversational pacing and emphasis to each line.
+David: That engine outputs a high-resolution twenty-four kilohertz mono wave file. Because raw wave files are bulky for cloud storage and podcast feeds, the pipeline runs it through FFmpeg to encode a clean, compact ninety-six kilobits per second MP3.
+Marcus: Both the MP3 and the complete shownotes document land in the shared Google Drive folder, ready for your RSS agent to pick up and push straight to Overcast.
+David: Clean, automated, and no studio mic required. We'll be back Thursday with the next full news deconstruction. Thanks for listening.</description>
       <content:encoded>&lt;p&gt;&lt;strong&gt;Beyond the Headlines — Bonus Edition:&lt;/strong&gt; How This Show Is Made (December 14, 2026)&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Hosts:&lt;/strong&gt; Marcus (Orus) &amp;amp; David (Charon)&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Schedule:&lt;/strong&gt; Twice weekly (Sundays &amp;amp; Thursdays, daytime)&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Runtime:&lt;/strong&gt; ~2 minutes 33 seconds | Format: 96 kbps MP3 + Markdown Shownotes&lt;/p&gt;
+&lt;p&gt;Chapters&lt;/p&gt;
+&lt;p&gt;00:00 — Intro: Turning the Microscope on Ourselves&lt;/p&gt;
+&lt;p&gt;00:31 — 1. How Episodes Are Sourced&lt;/p&gt;
+&lt;p&gt;01:05 — 2. How the Transcript &amp;amp; Shownotes Are Generated&lt;/p&gt;
+&lt;p&gt;01:43 — 3. How the Voices &amp;amp; Audio Are Created&lt;/p&gt;
+&lt;p&gt;02:17 — Drive &amp;amp; RSS Handoff / Outro&lt;/p&gt;
 &lt;h3&gt;1. How Episodes Are Sourced&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Cadence &amp;amp; Scope:&lt;/strong&gt; Each Sunday and Thursday, the automated workflow searches for the top 3 to 4 major U.S. and global political news stories from the preceding 3 to 4 days.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Perspective Diversity:&lt;/strong&gt; Rather than relying on a single wire service or outlet, sourcing cross-references mainstream reporting, conservative and progressive commentary, international press, and primary government or legal records.&lt;/p&gt;
@@ -58,8 +85,21 @@ Drive &amp; RSS Handoff: Both the .mp3 audio file and the .md shownotes document
 &lt;h3&gt;3. How the Voices &amp;amp; Audio Are Created&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Multi-Speaker Neural TTS:&lt;/strong&gt; The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices—Orus for Marcus and Charon for David—with conversational pacing and natural inflection.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Audio Encoding &amp;amp; Delivery:&lt;/strong&gt; The TTS engine outputs a 24 kHz mono WAV file, which is then transcoded via FFmpeg into a compact 96 kbps MP3 (deconstructed_brief_YYYY_MM_DD.mp3).&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Drive &amp;amp; RSS Handoff:&lt;/strong&gt; Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.&lt;/p&gt;</content:encoded>
-      <enclosure url="https://sc137.github.io/beyond-the-headlines/2026-12-14-how-its-made.mp3" length="1839789" type="audio/mpeg" />
+&lt;p&gt;&lt;strong&gt;Drive &amp;amp; RSS Handoff:&lt;/strong&gt; Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.&lt;/p&gt;
+&lt;p&gt;Full Transcript&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; Welcome to a quick bonus edition of The Deconstructed Brief. I'm Marcus.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; And I'm David. Usually we're here pulling apart the headlines, comparing how different outlets spin the same story, and chasing the longer threads underneath.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; But today we're turning the microscope on ourselves. A few listeners—well, our producer, really—asked how this show actually gets made, from raw news all the way to the audio file landing in your podcast app.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; It's a three-step pipeline, and it runs twice a week on Sundays and Thursdays. Let's start with sourcing.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; Step one is casting a wide net. For every regular episode, the system pulls the top three or four major United States and global political stories from the previous few days. And the key here is perspective diversity. It doesn't just grab one wire service and call it a day.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; Right. It cross-references mainstream outlets, conservative and progressive commentary, international reporting, and primary government or legal records. The goal isn't to average them out into a bland summary—it's to put the competing frames side by side. Who is emphasizing what, what incentives are driving the framing, and what's actually verified versus rumor or spin.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; Which brings us to step two: generating the written breakdown and the transcript. First, all of that research gets distilled into complete shownotes—a structured Markdown document saved straight to Google Drive with each story's competing frames, the deeper multi-month thread, and clickable source links.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; From there, those exact breakdowns get adapted into a conversational script—usually around five hundred to six hundred and fifty words—written specifically for the ear. Numbers, dates, and acronyms are spelled out phonetically so nobody stumbles over an abbreviation, and the prose is structured turn by turn between you and me so it feels like a real back-and-forth rather than a robot reading bullet points.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; And that leads to step three: how our voices are created. The finalized script goes into a multi-speaker neural text-to-speech engine. It assigns two distinct prebuilt male voices—Orus for me, and Charon for David—and generates the full dialogue in a single pass, matching conversational pacing and emphasis to each line.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; That engine outputs a high-resolution twenty-four kilohertz mono wave file. Because raw wave files are bulky for cloud storage and podcast feeds, the pipeline runs it through FFmpeg to encode a clean, compact ninety-six kilobits per second MP3.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Marcus:&lt;/strong&gt; Both the MP3 and the complete shownotes document land in the shared Google Drive folder, ready for your RSS agent to pick up and push straight to Overcast.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;David:&lt;/strong&gt; Clean, automated, and no studio mic required. We'll be back Thursday with the next full news deconstruction. Thanks for listening.&lt;/p&gt;</content:encoded>
+      <enclosure url="https://sc137.github.io/beyond-the-headlines/2026-12-14-how-its-made.mp3" length="1840422" type="audio/mpeg" />
       <itunes:duration>153</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>bonus</itunes:episodeType>
