@@ -113,6 +113,15 @@ jobs:
                               else:
                                   assert json.loads(body)['chapters']
                               print('Verified',tag,url.rsplit('/',1)[-1],content_type)
+                  page,_=read(urljoin(base,'index.html'))
+                  articles=page.decode('utf-8').split('<article id="episode-')[1:]
+                  assert len(articles)==len(entries)
+                  for card in articles:
+                      notes=card.index('<summary>Show notes</summary>')
+                      assert card.find('<summary>Chapters</summary>') < notes
+                      transcript=card.find('<summary>Transcript</summary>')
+                      assert transcript==-1 or transcript>notes
+                  print('Verified section order on the live website.')
                   print('Live RSS verified:',len(seen),'distinct episodes.')
                   break
               except Exception:

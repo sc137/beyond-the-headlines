@@ -93,12 +93,22 @@ def page(items):
 <a class="rss" href="feed.xml">Subscribe via RSS</a><p class="schedule">Sundays and Thursdays</p></div></section>
 {chr(10).join(cards)}</main></body></html>\n'''
 
+def public_notes(body):
+    """Keep voice model labels out of credits without editing spoken dialogue."""
+    parts=re.split(r'(?im)(^[ \t#*]*(?:full[ \t]+)?transcript[ \t:*]*$)',body,maxsplit=1)
+    def hosts(match):
+        return re.sub(r'(?i)\b(Marcus|David)\s*\([^()\n]+\)',r'\1',match[0])
+    parts[0]=re.sub(r'(?im)^[ \t*#]*(?:co-?)?hosts?\s*:[^\n]*',hosts,parts[0])
+    parts[0]=parts[0].replace('—Orus for Marcus and Charon for David—',' ')
+    return ''.join(parts)
+
 def update(key, audio, notes, duration, now):
     day = episode_date(key)
     assert day <= now.date()
     notes = notes.replace('\v','\n').replace('\f','\n')
     assert 0 < duration and 0 < audio.stat().st_size < 100*1024*1024
     body = re.sub(r'^(?:#+\s*)?The Deconstructed Brief(?=\s*[-—–]|$)', TITLE, notes.strip(), count=1, flags=re.I)
+    body=public_notes(body)
     if not body: raise ValueError("Empty notes")
     feed = Path('feed.xml')
     old = ET.parse(feed).find('channel') if feed.exists() else ET.Element('channel')

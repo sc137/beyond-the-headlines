@@ -46,3 +46,8 @@ class MediaTests(unittest.TestCase):
                 transcript=article.find('<summary>Transcript</summary>')
                 self.assertLess(chapters,notes)
                 if transcript!=-1: self.assertGreater(transcript,notes)
+
+    def test_credits(self):
+        from publish import public_notes
+        notes="Hosts: Marcus (Orus) & David (Charon)\nFull Transcript\nDavid: My voice is Charon."
+        self.assertEqual(public_notes(notes),"Hosts: Marcus & David\nFull Transcript\nDavid: My voice is Charon.")

@@ -24,7 +24,7 @@
       <guid isPermaLink="false">7abe3a3d-a334-569b-925a-bc26c05a4d3d</guid>
       <pubDate>Mon, 14 Dec 2026 14:09:22 -0800</pubDate>
       <description>Beyond the Headlines — Special AI Edition (December 14, 2026)
-Hosts: Marcus (Orus) &amp; David (Charon)
+Hosts: Marcus &amp; David
 Runtime: ~3 minutes 35 seconds | Format: 96 kbps MP3 (ID3v2 Chapters) + WebVTT Transcript
 Chapters
 Timestamp
@@ -112,7 +112,7 @@ David: That's our special AI edition of Beyond the Headlines. Our next regular s
 
 Marcus: See you Thursday.</description>
       <content:encoded>&lt;p&gt;Beyond the Headlines — Special AI Edition (December 14, 2026)&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Hosts:&lt;/strong&gt; Marcus (Orus) &amp;amp; David (Charon)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Hosts:&lt;/strong&gt; Marcus &amp;amp; David&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Runtime:&lt;/strong&gt; ~3 minutes 35 seconds | Format: 96 kbps MP3 (ID3v2 Chapters) + WebVTT Transcript&lt;/p&gt;
 &lt;p&gt;Chapters&lt;/p&gt;
 &lt;p&gt;Timestamp&lt;/p&gt;
@@ -183,7 +183,7 @@ Marcus: See you Thursday.</description>
       <guid isPermaLink="false">e559ac82-5742-59ec-bf03-69f6f6c5379a</guid>
       <pubDate>Mon, 14 Dec 2026 11:45:57 -0800</pubDate>
       <description>Beyond the Headlines — Bonus Edition: How This Show Is Made (December 14, 2026)
-Hosts: Marcus (Orus) &amp; David (Charon)
+Hosts: Marcus &amp; David
 Schedule: Twice weekly (Sundays &amp; Thursdays, daytime)
 Runtime: ~2 minutes 33 seconds | Format: 96 kbps MP3 + Markdown Shownotes
 Chapters
@@ -203,7 +203,7 @@ Complete Shownotes First: The verified research is first compiled into a structu
 Dialogue Adaptation: Those exact breakdowns are then adapted into a conversational two-person podcast script (roughly 500 to 650 words for regular episodes; ~430 words for this bonus brief) between co-hosts Marcus and David.
 Written for the Ear: Scripts are formatted in plain prose with numbers, dates, and abbreviations spelled out phonetically for natural speech, structured turn-by-turn (Marcus: / David:) for lively back-and-forth banter.
 3. How the Voices &amp; Audio Are Created
-Multi-Speaker Neural TTS: The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices—Orus for Marcus and Charon for David—with conversational pacing and natural inflection.
+Multi-Speaker Neural TTS: The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices with conversational pacing and natural inflection.
 Audio Encoding &amp; Delivery: The TTS engine outputs a 24 kHz mono WAV file, which is then transcoded via FFmpeg into a compact 96 kbps MP3 (deconstructed_brief_YYYY_MM_DD.mp3).
 Drive &amp; RSS Handoff: Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.
 
@@ -222,7 +222,7 @@ David: That engine outputs a high-resolution twenty-four kilohertz mono wave fil
 Marcus: Both the MP3 and the complete shownotes document land in the shared Google Drive folder, ready for your RSS agent to pick up and push straight to Overcast.
 David: Clean, automated, and no studio mic required. We'll be back Thursday with the next full news deconstruction. Thanks for listening.</description>
       <content:encoded>&lt;p&gt;&lt;strong&gt;Beyond the Headlines — Bonus Edition:&lt;/strong&gt; How This Show Is Made (December 14, 2026)&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Hosts:&lt;/strong&gt; Marcus (Orus) &amp;amp; David (Charon)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Hosts:&lt;/strong&gt; Marcus &amp;amp; David&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Schedule:&lt;/strong&gt; Twice weekly (Sundays &amp;amp; Thursdays, daytime)&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Runtime:&lt;/strong&gt; ~2 minutes 33 seconds | Format: 96 kbps MP3 + Markdown Shownotes&lt;/p&gt;
 &lt;p&gt;Chapters&lt;/p&gt;
@@ -242,7 +242,7 @@ David: Clean, automated, and no studio mic required. We'll be back Thursday with
 &lt;p&gt;&lt;strong&gt;Dialogue Adaptation:&lt;/strong&gt; Those exact breakdowns are then adapted into a conversational two-person podcast script (roughly 500 to 650 words for regular episodes; ~430 words for this bonus brief) between co-hosts Marcus and David.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Written for the Ear:&lt;/strong&gt; Scripts are formatted in plain prose with numbers, dates, and abbreviations spelled out phonetically for natural speech, structured turn-by-turn (Marcus: / David:) for lively back-and-forth banter.&lt;/p&gt;
 &lt;h3&gt;3. How the Voices &amp;amp; Audio Are Created&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;Multi-Speaker Neural TTS:&lt;/strong&gt; The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices—Orus for Marcus and Charon for David—with conversational pacing and natural inflection.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Multi-Speaker Neural TTS:&lt;/strong&gt; The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices with conversational pacing and natural inflection.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Audio Encoding &amp;amp; Delivery:&lt;/strong&gt; The TTS engine outputs a 24 kHz mono WAV file, which is then transcoded via FFmpeg into a compact 96 kbps MP3 (deconstructed_brief_YYYY_MM_DD.mp3).&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Drive &amp;amp; RSS Handoff:&lt;/strong&gt; Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.&lt;/p&gt;
 &lt;p&gt;Full Transcript&lt;/p&gt;
