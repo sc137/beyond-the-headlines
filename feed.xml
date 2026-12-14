@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>Beyond the Headlines</title>
+    <link>https://sc137.github.io/beyond-the-headlines/</link>
+    <atom:link href="https://sc137.github.io/beyond-the-headlines/feed.xml" rel="self" type="application/rss+xml" />
+    <description>How does the same story look across different news outlets? Beyond the Headlines compares coverage, traces the history behind each debate, and links to the reporting so you can draw your own conclusions.</description>
+    <language>en-US</language>
+    <itunes:author>Sable Cantus with AI Assistance</itunes:author>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://sc137.github.io/beyond-the-headlines/cover.jpg" />
+    <itunes:category text="News">
+      <itunes:category text="News Commentary" />
+    </itunes:category>
+    <image>
+      <url>https://sc137.github.io/beyond-the-headlines/cover.jpg</url>
+      <title>Beyond the Headlines</title>
+      <link>https://sc137.github.io/beyond-the-headlines/</link>
+    </image>
+    <item>
+      <title>Beyond the Headlines — December 14, 2026</title>
+      <link>https://sc137.github.io/beyond-the-headlines/#episode-2026-12-14</link>
+      <guid isPermaLink="false">b93bd56e-fb68-555a-9bab-4fb70eef785e</guid>
+      <pubDate>Mon, 14 Dec 2026 11:29:53 -0800</pubDate>
+      <description>Beyond the Headlines — December 14, 2026
+1. The Miami G20: Golf Clubs, Video Links, and Host Leverage
+The competing frames: Cable critics have dubbed the Trump National Doral summit a "conflict of interest summit," spotlighting that delegations were told to bring vehicles large enough to transport Trump G20-branded golf clubs while the White House insists the resort is charging "at cost." Administration allies and some European leaders frame it as pragmatic table-setting: Vladimir Putin is appearing by video link, and Finnish President Alexander Stubb told Fox News "it's always better to listen than to press the mute button," even as the UK's Andy Burnham vowed to confront Putin on Ukraine and South African President Cyril Ramaphosa was barred from attending.
+The deeper thread: Beyond the resort optics, this continues a multi-year shift away from consensus-driven multilateral summits toward host-driven bilateral leverage, where access to the microphone—and who gets barred at the door—becomes a negotiating chip.
+Sources:
+CNN: https://www.cnn.com/2026/12/13/politics/trump-g20-leaders-host-doral
+Time: https://time.com/article/2026/12/14/g20-summit-miami-trump-putin-appearance-zelensky-russia-tensions/
+2. The Farm Bill: Farmland Headlines vs. Lobbying Fine Print
+The competing frames: After Congress passed 11th-hour funding to avert a shutdown into the new year, House Speaker Mike Johnson is rushing to patch conservative objections to the farm bill ahead of a Senate vote. Much of the public messaging centers on barring Chinese entities from buying U.S. farmland.
+The deeper thread: USDA figures show non-U.S. entities own only about 5% of American farmland total—with Canadian buyers holding ~34% of that foreign share and Chinese buyers ~0.5%. The louder national-security headline obscures where the real legislative friction sits: a provision delaying states from absorbing part of SNAP (food stamp) costs, alongside clauses critics describe as a "pesticide industry wishlist" that shields chemical manufacturers from legal liability.
+Sources:
+The Guardian: https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates
+AFGE: https://www.afge.org/article/congress-averts-shutdown-for-now-keeps-agencies-funded-until-spring/
+3. The Quiet White House Hearing on Fed Governor Lisa Cook
+What happened: A three-member White House committee held a closed-door hearing on December 14 to weigh whether there is cause to remove Federal Reserve Governor Lisa Cook, while acknowledging the Justice Department has no active criminal investigation into her.
+The deeper thread: Rather than an isolated personnel dispute, this is an ongoing stress test of presidential removal power and the statutory independence of the Federal Reserve.
+Sources:
+Around Prague / US News Roundup: https://aroundprague.cz/en/news/us/trump-news-today-december-14-2026-lisa-cook-hearing-at-the-white-house-and</description>
+      <content:encoded>&lt;p&gt;Beyond the Headlines — December 14, 2026&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;1. The Miami G20:&lt;/strong&gt; Golf Clubs, Video Links, and Host Leverage&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The competing frames:&lt;/strong&gt; Cable critics have dubbed the Trump National Doral summit a "conflict of interest summit," spotlighting that delegations were told to bring vehicles large enough to transport Trump G20-branded golf clubs while the White House insists the resort is charging "at cost." Administration allies and some European leaders frame it as pragmatic table-setting: Vladimir Putin is appearing by video link, and Finnish President Alexander Stubb told Fox News "it's always better to listen than to press the mute button," even as the UK's Andy Burnham vowed to confront Putin on Ukraine and South African President Cyril Ramaphosa was barred from attending.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The deeper thread:&lt;/strong&gt; Beyond the resort optics, this continues a multi-year shift away from consensus-driven multilateral summits toward host-driven bilateral leverage, where access to the microphone—and who gets barred at the door—becomes a negotiating chip.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Sources:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;CNN:&lt;/strong&gt; &lt;a href="https://www.cnn.com/2026/12/13/politics/trump-g20-leaders-host-doral"&gt;https://www.cnn.com/2026/12/13/politics/trump-g20-leaders-host-doral&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Time:&lt;/strong&gt; &lt;a href="https://time.com/article/2026/12/14/g20-summit-miami-trump-putin-appearance-zelensky-russia-tensions/"&gt;https://time.com/article/2026/12/14/g20-summit-miami-trump-putin-appearance-zelensky-russia-tensions/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. The Farm Bill:&lt;/strong&gt; Farmland Headlines vs. Lobbying Fine Print&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The competing frames:&lt;/strong&gt; After Congress passed 11th-hour funding to avert a shutdown into the new year, House Speaker Mike Johnson is rushing to patch conservative objections to the farm bill ahead of a Senate vote. Much of the public messaging centers on barring Chinese entities from buying U.S. farmland.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The deeper thread:&lt;/strong&gt; USDA figures show non-U.S. entities own only about 5% of American farmland total—with Canadian buyers holding ~34% of that foreign share and Chinese buyers ~0.5%. The louder national-security headline obscures where the real legislative friction sits: a provision delaying states from absorbing part of SNAP (food stamp) costs, alongside clauses critics describe as a "pesticide industry wishlist" that shields chemical manufacturers from legal liability.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Sources:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The Guardian:&lt;/strong&gt; &lt;a href="https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates"&gt;https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;AFGE:&lt;/strong&gt; &lt;a href="https://www.afge.org/article/congress-averts-shutdown-for-now-keeps-agencies-funded-until-spring/"&gt;https://www.afge.org/article/congress-averts-shutdown-for-now-keeps-agencies-funded-until-spring/&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;3. The Quiet White House Hearing on Fed Governor Lisa Cook&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;What happened:&lt;/strong&gt; A three-member White House committee held a closed-door hearing on December 14 to weigh whether there is cause to remove Federal Reserve Governor Lisa Cook, while acknowledging the Justice Department has no active criminal investigation into her.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The deeper thread:&lt;/strong&gt; Rather than an isolated personnel dispute, this is an ongoing stress test of presidential removal power and the statutory independence of the Federal Reserve.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Sources:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Around Prague / US News Roundup:&lt;/strong&gt; &lt;a href="https://aroundprague.cz/en/news/us/trump-news-today-december-14-2026-lisa-cook-hearing-at-the-white-house-and"&gt;https://aroundprague.cz/en/news/us/trump-news-today-december-14-2026-lisa-cook-hearing-at-the-white-house-and&lt;/a&gt;&lt;/p&gt;</content:encoded>
+      <enclosure url="https://sc137.github.io/beyond-the-headlines/2026-12-14.mp3" length="2338605" type="audio/mpeg" />
+      <itunes:duration>195</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+  </channel>
+</rss>

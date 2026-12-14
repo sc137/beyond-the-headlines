@@ -1,0 +1,135 @@
+"""Update the existing public feed from one complete dated pair. Python 3.10+."""
+from datetime import date, datetime
+from email.utils import format_datetime
+from html import escape
+from pathlib import Path
+import argparse, re, shutil, uuid
+import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
+
+SITE = "https://sc137.github.io/beyond-the-headlines/"
+TITLE = "Beyond the Headlines"
+AUTHOR = "Sable Cantus with AI Assistance"
+INTRO = ("How does the same story look across different news outlets? Beyond the Headlines "
+         "compares coverage, traces the history behind each debate, and links to the reporting "
+         "so you can draw your own conclusions.")
+IT = "http://www.itunes.com/dtds/podcast-1.0.dtd"
+ATOM = "http://www.w3.org/2005/Atom"
+CONTENT = "http://purl.org/rss/1.0/modules/content/"
+for name, uri in [('itunes', IT), ('atom', ATOM), ('content', CONTENT)]:
+    ET.register_namespace(name, uri)
+def add(parent, name, text=None, **attrs):
+    node = ET.SubElement(parent, name, attrs)
+    node.text = text
+    return node
+def apple(name):
+    return '{' + IT + '}' + name
+def notes_html(notes):
+    parts = []
+    for line in notes.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        line = re.sub(r'^#{1,6}\s+', '', line)
+        line = escape(line, quote=False)
+        line = re.sub(r'https?://[^\s<>"]+', lambda m: '<a href="' + m[0] + '">' + m[0] + '</a>', line)
+        line = re.sub(r'^([^<:]{1,40}:)(?= |$)', r'<strong>\1</strong>', line)
+        tag = 'h3' if re.match(r'^\d+[.)] ', line) else 'p'
+        parts.append(f'<{tag}>{line}</{tag}>')
+    return '\n'.join(parts)
+
+def channel():
+    rss = ET.Element('rss', version='2.0')
+    c = add(rss, 'channel')
+    add(c,'title',TITLE)
+    add(c,'link',SITE)
+    add(c,'{'+ATOM+'}link', href=SITE+'feed.xml', rel='self', type='application/rss+xml')
+    add(c,'description',INTRO)
+    add(c,'language','en-US')
+    add(c,apple('author'),AUTHOR)
+    add(c,apple('type'),'episodic')
+    add(c,apple('explicit'),'false')
+    add(c,apple('image'),href=SITE+'cover.jpg')
+    category = add(c,apple('category'))
+    category.set('text','News')
+    add(category,apple('category')).set('text','News Commentary')
+    img=add(c,'image')
+    add(img,'url',SITE+'cover.jpg')
+    add(img,'title',TITLE)
+    add(img,'link',SITE)
+    return rss,c
+
+def page(items):
+    cards = []
+    for key, item in items:
+        seconds = int(item.findtext(apple('duration')))
+        stamp = date.fromisoformat(key).strftime('%B %d, %Y').replace(' 0',' ')
+        cards.append(f'''<article id="episode-{key}">
+<header><h2>{stamp}</h2><span>{seconds//60}:{seconds%60:02d}</span></header>
+<audio controls preload="none" aria-label="Play {stamp}" src="{key}.mp3"></audio>
+<a href="{key}.mp3" download>Download MP3</a>
+<details{' open' if not cards else ''}><summary>Show notes and sources</summary>
+{item.findtext('{'+CONTENT+'}encoded')}</details></article>''')
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{TITLE} | {AUTHOR}</title><meta name="description" content="{escape(INTRO)}">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="{TITLE}">
+<link rel="icon" href="cover.jpg"><link rel="stylesheet" href="style.css"></head>
+<body><main><section><img src="cover.jpg" width="640" height="640" alt="Robot journalist at a newsroom microphone">
+<div><small>NEWS COMMENTARY</small><h1>{TITLE}</h1>
+<strong>{AUTHOR}</strong><p>{INTRO}</p>
+<a class="rss" href="feed.xml">Subscribe via RSS</a><p class="schedule">Sundays and Thursdays</p></div></section>
+{chr(10).join(cards)}</main></body></html>\n'''
+
+def update(key, audio, notes, duration, now):
+    day = date.fromisoformat(key)
+    assert key == day.isoformat() and day <= now.date()
+    assert 0 < duration and 0 < audio.stat().st_size < 100*1024*1024
+    body = re.sub(r'^(?:#+\s*)?The Deconstructed Brief(?=\s*[-—–]|$)', TITLE, notes.strip(), count=1, flags=re.I)
+    if not body: raise ValueError("Empty notes")
+    feed = Path('feed.xml')
+    old = ET.parse(feed).find('channel') if feed.exists() else ET.Element('channel')
+    current = {i.find('enclosure').get('url').split('/')[-1][:-4]:i for i in old.findall('item')}
+    assert len(current)==len(old.findall('item'))
+    for k,i in current.items():
+        assert date.fromisoformat(k).isoformat()==k and i.find('enclosure').get('url')==SITE+k+'.mp3'
+    entries = dict(current)
+    ep = ET.Element('item')
+    label = TITLE + ' — ' + day.strftime('%B %d, %Y').replace(' 0',' ')
+    add(ep,'title',label)
+    add(ep,'link', SITE+'#episode-'+key)
+    guid = current[key].findtext('guid') if key in current else str(uuid.uuid5(uuid.NAMESPACE_URL,SITE+key))
+    add(ep,'guid',guid,isPermaLink='false')
+    published = current[key].findtext('pubDate') if key in current else format_datetime(now if day==now.date() else datetime.combine(day,datetime.min.time(),tzinfo=now.tzinfo).replace(hour=13))
+    add(ep,'pubDate',published)
+    add(ep,'description',body)
+    add(ep,'{'+CONTENT+'}encoded',notes_html(body))
+    add(ep,'enclosure',url=SITE+key+'.mp3',length=str(audio.stat().st_size),type='audio/mpeg')
+    add(ep,apple('duration'),str(duration))
+    add(ep,apple('explicit'),'false')
+    add(ep,apple('episodeType'),'full')
+    entries[key] = ep
+    keep = sorted(entries,reverse=True)[:10]
+    if key not in keep: return
+    rss,c = channel()
+    c.extend(entries[k] for k in keep)
+    ET.indent(rss)
+    xml = ET.tostring(rss, encoding='utf-8',xml_declaration=True)+b'\n'
+    ET.fromstring(xml)
+    html = page([(k,entries[k]) for k in keep])
+    dest = Path(key+'.mp3')
+    if audio.resolve()!=dest.resolve(): shutil.copyfile(audio,dest)
+    feed.write_bytes(xml)
+    Path('index.html').write_text(html, encoding='utf-8')
+    for expired in sorted(set(current)-set(keep)):
+        print('Remove from published files:',expired+'.mp3')
+        Path(expired+'.mp3').unlink(missing_ok=True)
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('day')
+    p.add_argument('mp3',type=Path)
+    p.add_argument('notes',type=Path)
+    p.add_argument('seconds',type=int)
+    args=p.parse_args()
+    update(args.day,args.mp3,args.notes.read_text(encoding='utf-8-sig'),args.seconds,datetime.now(ZoneInfo('America/Los_Angeles')))
