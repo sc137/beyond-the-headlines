@@ -1,6 +1,6 @@
 """Update the existing public feed from one complete dated pair. Python 3.10+."""
 from datetime import date, datetime
-from email.utils import format_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 from html import escape
 from pathlib import Path
 import argparse, re, shutil, uuid
@@ -12,7 +12,7 @@ TITLE = "Beyond the Headlines"
 AUTHOR = "Automated AI Workflow managed by Sable Cantus"
 INTRO = ("How does the same story look across different news outlets? Beyond the Headlines "
          "compares coverage, traces the history behind each debate, and links to the reporting "
-         "so you can draw your own conclusions."
+         "so you can draw your own conclusions. "
          "This podcast is created by AI and managed by Sable.")
 IT = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM = "http://www.w3.org/2005/Atom"
@@ -61,11 +61,16 @@ def channel():
     add(img,'link',SITE)
     return rss,c
 
+def episode_date(key):
+    if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}(?:-[a-z0-9]+)*',key):
+        raise ValueError("Expected YYYY-MM-DD with optional bonus slug")
+    return date.fromisoformat(key[:10])
+
 def page(items):
     cards = []
     for key, item in items:
         seconds = int(item.findtext(apple('duration')))
-        stamp = date.fromisoformat(key).strftime('%B %d, %Y').replace(' 0',' ')
+        stamp = escape(item.findtext('title').removeprefix(TITLE+' — '))
         cards.append(f'''<article id="episode-{key}">
 <header><h2>{stamp}</h2><span>{seconds//60}:{seconds%60:02d}</span></header>
 <audio controls preload="none" aria-label="Play {stamp}" src="{key}.mp3"></audio>
@@ -75,7 +80,7 @@ def page(items):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{TITLE} | {AUTHOR}</title><meta name="description" content="{escape(INTRO)}">
+<title>{TITLE} | AI Tools managed by Sable Cantus</title><meta name="description" content="{escape(INTRO)}">
 <link rel="alternate" type="application/rss+xml" href="feed.xml" title="{TITLE}">
 <link rel="icon" href="cover.jpg"><link rel="stylesheet" href="style.css"></head>
 <body><main><section><img src="cover.jpg" width="640" height="640" alt="Robot journalist at a newsroom microphone">
@@ -85,8 +90,9 @@ def page(items):
 {chr(10).join(cards)}</main></body></html>\n'''
 
 def update(key, audio, notes, duration, now):
-    day = date.fromisoformat(key)
-    assert key == day.isoformat() and day <= now.date()
+    day = episode_date(key)
+    assert day <= now.date()
+    notes = notes.replace('\v','\n').replace('\f','\n')
     assert 0 < duration and 0 < audio.stat().st_size < 100*1024*1024
     body = re.sub(r'^(?:#+\s*)?The Deconstructed Brief(?=\s*[-—–]|$)', TITLE, notes.strip(), count=1, flags=re.I)
     if not body: raise ValueError("Empty notes")
@@ -95,10 +101,17 @@ def update(key, audio, notes, duration, now):
     current = {i.find('enclosure').get('url').split('/')[-1][:-4]:i for i in old.findall('item')}
     assert len(current)==len(old.findall('item'))
     for k,i in current.items():
-        assert date.fromisoformat(k).isoformat()==k and i.find('enclosure').get('url')==SITE+k+'.mp3'
+        episode_date(k)
+        assert i.find('enclosure').get('url')==SITE+k+'.mp3'
     entries = dict(current)
     ep = ET.Element('item')
     label = TITLE + ' — ' + day.strftime('%B %d, %Y').replace(' 0',' ')
+    bonus = len(key) > 10
+    heading = body.splitlines()[0].strip().lstrip('# ').removeprefix(TITLE+' — ')
+    if bonus:
+        label = TITLE + ' — ' + heading
+    elif re.match(r'bonus\b',heading,re.I):
+        raise ValueError("Use a unique date-plus-slug key for a bonus episode")
     add(ep,'title',label)
     add(ep,'link', SITE+'#episode-'+key)
     guid = current[key].findtext('guid') if key in current else str(uuid.uuid5(uuid.NAMESPACE_URL,SITE+key))
@@ -110,9 +123,9 @@ def update(key, audio, notes, duration, now):
     add(ep,'enclosure',url=SITE+key+'.mp3',length=str(audio.stat().st_size),type='audio/mpeg')
     add(ep,apple('duration'),str(duration))
     add(ep,apple('explicit'),'false')
-    add(ep,apple('episodeType'),'full')
+    add(ep,apple('episodeType'),'bonus' if bonus else 'full')
     entries[key] = ep
-    keep = sorted(entries,reverse=True)[:10]
+    keep = sorted(entries,key=lambda k: (parsedate_to_datetime(entries[k].findtext('pubDate')),k),reverse=True)[:10]
     if key not in keep: return
     rss,c = channel()
     c.extend(entries[k] for k in keep)
@@ -129,7 +142,7 @@ def update(key, audio, notes, duration, now):
         Path(expired+'.mp3').unlink(missing_ok=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('day')
+    p.add_argument('day',help='YYYY-MM-DD for regular episodes or YYYY-MM-DD-slug for bonuses')
     p.add_argument('mp3',type=Path)
     p.add_argument('notes',type=Path)
     p.add_argument('seconds',type=int)

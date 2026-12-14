@@ -4,9 +4,9 @@
     <title>Beyond the Headlines</title>
     <link>https://sc137.github.io/beyond-the-headlines/</link>
     <atom:link href="https://sc137.github.io/beyond-the-headlines/feed.xml" rel="self" type="application/rss+xml" />
-    <description>How does the same story look across different news outlets? Beyond the Headlines compares coverage, traces the history behind each debate, and links to the reporting so you can draw your own conclusions.</description>
+    <description>How does the same story look across different news outlets? Beyond the Headlines compares coverage, traces the history behind each debate, and links to the reporting so you can draw your own conclusions. This podcast is created by AI and managed by Sable.</description>
     <language>en-US</language>
-    <itunes:author>Sable Cantus with AI Assistance</itunes:author>
+    <itunes:author>Automated AI Workflow managed by Sable Cantus</itunes:author>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://sc137.github.io/beyond-the-headlines/cover.jpg" />
@@ -18,6 +18,52 @@
       <title>Beyond the Headlines</title>
       <link>https://sc137.github.io/beyond-the-headlines/</link>
     </image>
+    <item>
+      <title>Beyond the Headlines — Bonus Edition: How This Show Is Made (December 14, 2026)</title>
+      <link>https://sc137.github.io/beyond-the-headlines/#episode-2026-12-14-how-its-made</link>
+      <guid isPermaLink="false">e559ac82-5742-59ec-bf03-69f6f6c5379a</guid>
+      <pubDate>Mon, 14 Dec 2026 11:45:57 -0800</pubDate>
+      <description>Beyond the Headlines — Bonus Edition: How This Show Is Made (December 14, 2026)
+Hosts: Marcus (Orus) &amp; David (Charon)
+Schedule: Twice weekly (Sundays &amp; Thursdays, daytime)
+Runtime: ~2 minutes 33 seconds | Format: 96 kbps MP3 + Markdown Shownotes
+1. How Episodes Are Sourced
+Cadence &amp; Scope: Each Sunday and Thursday, the automated workflow searches for the top 3 to 4 major U.S. and global political news stories from the preceding 3 to 4 days.
+Perspective Diversity: Rather than relying on a single wire service or outlet, sourcing cross-references mainstream reporting, conservative and progressive commentary, international press, and primary government or legal records.
+Narrative Deconstruction: Following a No Agenda-style methodology, each story is broken down into:
+The competing frames: How different outlets spin or emphasize the same underlying event.
+The deeper thread: Underlying political or financial incentives, multi-month or multi-year context, and verified facts separated from rumors or fringe theories.
+2. How the Transcript &amp; Shownotes Are Generated
+Complete Shownotes First: The verified research is first compiled into a structured written breakdown (deconstructed_brief_YYYY_MM_DD.md) saved to The Deconstructed Brief Google Drive folder, complete with competing frames, deeper threads, and clickable source URLs.
+Dialogue Adaptation: Those exact breakdowns are then adapted into a conversational two-person podcast script (roughly 500 to 650 words for regular episodes; ~430 words for this bonus brief) between co-hosts Marcus and David.
+Written for the Ear: Scripts are formatted in plain prose with numbers, dates, and abbreviations spelled out phonetically for natural speech, structured turn-by-turn (Marcus: / David:) for lively back-and-forth banter.
+3. How the Voices &amp; Audio Are Created
+Multi-Speaker Neural TTS: The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices—Orus for Marcus and Charon for David—with conversational pacing and natural inflection.
+Audio Encoding &amp; Delivery: The TTS engine outputs a 24 kHz mono WAV file, which is then transcoded via FFmpeg into a compact 96 kbps MP3 (deconstructed_brief_YYYY_MM_DD.mp3).
+Drive &amp; RSS Handoff: Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.</description>
+      <content:encoded>&lt;p&gt;&lt;strong&gt;Beyond the Headlines — Bonus Edition:&lt;/strong&gt; How This Show Is Made (December 14, 2026)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Hosts:&lt;/strong&gt; Marcus (Orus) &amp;amp; David (Charon)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Schedule:&lt;/strong&gt; Twice weekly (Sundays &amp;amp; Thursdays, daytime)&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Runtime:&lt;/strong&gt; ~2 minutes 33 seconds | Format: 96 kbps MP3 + Markdown Shownotes&lt;/p&gt;
+&lt;h3&gt;1. How Episodes Are Sourced&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Cadence &amp;amp; Scope:&lt;/strong&gt; Each Sunday and Thursday, the automated workflow searches for the top 3 to 4 major U.S. and global political news stories from the preceding 3 to 4 days.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Perspective Diversity:&lt;/strong&gt; Rather than relying on a single wire service or outlet, sourcing cross-references mainstream reporting, conservative and progressive commentary, international press, and primary government or legal records.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Narrative Deconstruction:&lt;/strong&gt; Following a No Agenda-style methodology, each story is broken down into:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The competing frames:&lt;/strong&gt; How different outlets spin or emphasize the same underlying event.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The deeper thread:&lt;/strong&gt; Underlying political or financial incentives, multi-month or multi-year context, and verified facts separated from rumors or fringe theories.&lt;/p&gt;
+&lt;h3&gt;2. How the Transcript &amp;amp; Shownotes Are Generated&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Complete Shownotes First:&lt;/strong&gt; The verified research is first compiled into a structured written breakdown (deconstructed_brief_YYYY_MM_DD.md) saved to The Deconstructed Brief Google Drive folder, complete with competing frames, deeper threads, and clickable source URLs.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Dialogue Adaptation:&lt;/strong&gt; Those exact breakdowns are then adapted into a conversational two-person podcast script (roughly 500 to 650 words for regular episodes; ~430 words for this bonus brief) between co-hosts Marcus and David.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Written for the Ear:&lt;/strong&gt; Scripts are formatted in plain prose with numbers, dates, and abbreviations spelled out phonetically for natural speech, structured turn-by-turn (Marcus: / David:) for lively back-and-forth banter.&lt;/p&gt;
+&lt;h3&gt;3. How the Voices &amp;amp; Audio Are Created&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Multi-Speaker Neural TTS:&lt;/strong&gt; The finalized dialogue script is passed to a multi-speaker neural text-to-speech engine in a single pass, assigning two distinct prebuilt male voices—Orus for Marcus and Charon for David—with conversational pacing and natural inflection.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Audio Encoding &amp;amp; Delivery:&lt;/strong&gt; The TTS engine outputs a 24 kHz mono WAV file, which is then transcoded via FFmpeg into a compact 96 kbps MP3 (deconstructed_brief_YYYY_MM_DD.mp3).&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Drive &amp;amp; RSS Handoff:&lt;/strong&gt; Both the .mp3 audio file and the .md shownotes document are published to the shared The Deconstructed Brief Google Drive folder, ready for your external RSS agent to pick up and syndicate to Overcast.&lt;/p&gt;</content:encoded>
+      <enclosure url="https://sc137.github.io/beyond-the-headlines/2026-12-14-how-its-made.mp3" length="1839789" type="audio/mpeg" />
+      <itunes:duration>153</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>bonus</itunes:episodeType>
+    </item>
     <item>
       <title>Beyond the Headlines — December 14, 2026</title>
       <link>https://sc137.github.io/beyond-the-headlines/#episode-2026-12-14</link>
