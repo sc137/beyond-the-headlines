@@ -2,7 +2,7 @@ name: Publish Beyond the Headlines
 on:
   workflow_dispatch:
   schedule:
-    - cron: '55 12 * * 0,4'
+    - cron: '0 10 * * 0,4'
       timezone: America/Los_Angeles
   push:
     branches: [main]
