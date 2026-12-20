@@ -10,7 +10,7 @@ Add one completed MP3 and its matching Google Doc, Markdown or plain text notes 
 
 For a bonus episode, append the same distinctive suffix to all filenames, such as `_how_its_made`. Keep the date and suffix unchanged when correcting an episode. They determine its public URL and permanent ID.
 
-GitHub Actions checks Sundays and Thursdays at 1 PM Los Angeles time. For a bonus, late upload or correction, open the workflow above and select **Run workflow** on **main**. A run may start late. Check the run log for errors and skipped pairs. The two jobs check Drive and publish the website. If deployment fails after a commit, rerun the workflow.
+GitHub Actions checks Sundays and Thursdays at 10 AM Los Angeles time. For a bonus, late upload or correction, open the workflow above and select **Run workflow** on **main**. A run may start late. Check the run log for errors and skipped pairs. The two jobs check Drive and publish the website. If deployment fails after a commit, rerun the workflow.
 
 ## Chapters and transcripts
 
