@@ -51,3 +51,18 @@ class MediaTests(unittest.TestCase):
         from publish import public_notes
         notes="Hosts: Marcus (Orus) & David (Charon)\nFull Transcript\nDavid: My voice is Charon."
         self.assertEqual(public_notes(notes),"Hosts: Marcus & David\nFull Transcript\nDavid: My voice is Charon.")
+
+    def test_show_metadata(self):
+        import uuid
+        import xml.etree.ElementTree as ET
+        from publish import channel, apple, OWNER_NAME, OWNER_EMAIL
+        from episode_media import NS
+        # The original feed URL stays fixed for the lifetime of the show.
+        expected = uuid.uuid5(uuid.UUID('ead4c236-bf58-58c6-a2c6-a6b28d128cb6'),
+                              'sc137.github.io/beyond-the-headlines/feed.xml')
+        for show in (channel()[1], ET.parse('feed.xml').find('channel')):
+            owner, = show.findall(apple('owner'))
+            self.assertEqual(owner.findtext(apple('name')), OWNER_NAME)
+            self.assertEqual(owner.findtext(apple('email')), OWNER_EMAIL)
+            guid, = show.findall('{'+NS+'}guid')
+            self.assertEqual(guid.text, str(expected))
