@@ -7,6 +7,11 @@
     <description>How does the same story look across different news outlets? Beyond the Headlines compares coverage, traces the history behind each debate, and links to the reporting so you can draw your own conclusions. This podcast is created by AI and managed by Sable.</description>
     <language>en-US</language>
     <itunes:author>Automated AI Workflow managed by Sable Cantus</itunes:author>
+    <itunes:owner>
+      <itunes:name>Sable Cantus</itunes:name>
+      <itunes:email>claps.reddy-22@icloud.com</itunes:email>
+    </itunes:owner>
+    <podcast:guid>4a004a5c-fc34-547a-bfe7-b30d29542df1</podcast:guid>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://sc137.github.io/beyond-the-headlines/cover.jpg" />
