@@ -6,11 +6,15 @@ from pathlib import Path
 import argparse, re, shutil, uuid
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
-from episode_media import attach, controls, media_path
+from episode_media import NS, attach, controls, media_path
 
 SITE = "https://sc137.github.io/beyond-the-headlines/"
 TITLE = "Beyond the Headlines"
 AUTHOR = "Automated AI Workflow managed by Sable Cantus"
+OWNER_NAME = "Sable Cantus"
+OWNER_EMAIL = "claps.reddy-22@icloud.com"
+# Assigned once from the original feed URL. Keep this ID even if hosting changes.
+SHOW_GUID = "4a004a5c-fc34-547a-bfe7-b30d29542df1"
 INTRO = ("How does the same story look across different news outlets? Beyond the Headlines "
          "compares coverage, traces the history behind each debate, and links to the reporting "
          "so you can draw your own conclusions. "
@@ -50,6 +54,10 @@ def channel():
     add(c,'description',INTRO)
     add(c,'language','en-US')
     add(c,apple('author'),AUTHOR)
+    owner = add(c,apple('owner'))
+    add(owner,apple('name'),OWNER_NAME)
+    add(owner,apple('email'),OWNER_EMAIL)
+    add(c,'{'+NS+'}guid',SHOW_GUID)
     add(c,apple('type'),'episodic')
     add(c,apple('explicit'),'false')
     add(c,apple('image'),href=SITE+'cover.jpg')
