@@ -1,0 +1,17 @@
+name: Request a podcast sync
+on:
+  push:
+    branches: [main]
+    paths: ['.github/podcast-request.txt']
+permissions:
+  actions: write
+jobs:
+  request:
+    if: github.repository == 'sc137/beyond-the-headlines'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Start the existing Drive publisher on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish.yml --ref main --repo sc137/beyond-the-headlines
