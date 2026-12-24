@@ -2,11 +2,11 @@ name: Publish Beyond the Headlines
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 10 * * 0,4'
+    - cron: '57 9 * * 0,4'
       timezone: America/Los_Angeles
   push:
     branches: [main]
-    paths: ['index.html', 'style.css', 'feed.xml', 'cover.jpg', '*.mp3', 'player.js', 'media/*.vtt', 'media/*.json']
+    paths: ['.github/podcast-request.txt', 'index.html', 'style.css', 'feed.xml', 'cover.jpg', '*.mp3', 'player.js', 'media/*.vtt', 'media/*.json']
 
 permissions: {}
 concurrency:
@@ -23,8 +23,19 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+      - name: Identify a Drive sync request
+        id: request
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != "push" ]]; then
+            echo "sync=true" >> "$GITHUB_OUTPUT"
+          elif [[ -n "$(git diff --name-only HEAD^ HEAD -- .github/podcast-request.txt)" ]]; then
+            echo "sync=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Prepare audio verification
-        if: github.event_name != 'push'
+        if: steps.request.outputs.sync == 'true'
         run: |
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
             sudo apt-get update -qq
@@ -32,7 +43,7 @@ jobs:
           fi
       - id: auth
         name: Request read-only Drive access
-        if: github.event_name != 'push'
+        if: steps.request.outputs.sync == 'true'
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
           workload_identity_provider: projects/219616271723/locations/global/workloadIdentityPools/podcast-github/providers/github-actions
@@ -49,9 +60,15 @@ jobs:
       - name: Validate episodes and prepare public files
         env:
           DRIVE_TOKEN: ${{ steps.auth.outputs.access_token }}
-        run: python3 sync_drive.py
+          SYNC_REQUESTED: ${{ steps.request.outputs.sync }}
+        run: |
+          if [[ "$SYNC_REQUESTED" == "true" && -z "$DRIVE_TOKEN" ]]; then
+            echo "::error::Missing Drive token for requested sync"
+            exit 1
+          fi
+          python3 sync_drive.py
       - name: Publish changed files together
-        if: github.event_name != 'push'
+        if: steps.request.outputs.sync == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
