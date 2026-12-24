@@ -32,17 +32,29 @@ def apple(name):
     return '{' + IT + '}' + name
 def notes_html(notes):
     parts = []
-    for line in notes.splitlines():
-        line = line.strip()
-        if not line:
+    lines = [s.strip() for s in notes.splitlines() if s.strip()]
+    in_transcript = False
+    for i, line in enumerate(lines):
+        marked = re.match(r'^#{1,6}\s+', line)
+        if marked:
+            line = line[marked.end():]
+        label = line.strip('*: ').casefold()
+        following = lines[i+1] if i+1 < len(lines) else ''
+        section = label in {'chapters', 'episode chapters', 'cross-story threads this week',
+                            'story breakdowns', 'full transcript', 'transcript', 'source links'}
+        story = (len(line) <= 200 and 'https://' not in line and 'http://' not in line
+                 and re.match(r'^(?:the )?competing frames?:', following, re.I))
+        heading = not in_transcript and (marked or section or story or re.match(r'^\d+[.)] ', line))
+        if label in {'transcript', 'full transcript'}:
+            in_transcript = True
+        if heading:
+            parts.append('<h3><strong>' + escape(line.strip('*') if section else line, quote=False)
+                         + '</strong></h3>')
             continue
-        line = re.sub(r'^#{1,6}\s+', '', line)
         line = escape(line, quote=False)
         line = re.sub(r'https?://[^\s<>"]+', lambda m: '<a href="' + m[0] + '">' + m[0] + '</a>', line)
-        tag = 'h3' if re.match(r'^\d+[.)] ', line) else 'p'
-        if tag == "p":
-            line = re.sub(r'^([^<:]{1,40}:)(?= |$)', r'<strong>\1</strong>', line)
-        parts.append(f'<{tag}>{line}</{tag}>')
+        line = re.sub(r'^([^<:]{1,40}:)(?= |$)', r'<strong>\1</strong>', line)
+        parts.append(f'<p>{line}</p>')
     return '\n'.join(parts)
 
 def channel():
