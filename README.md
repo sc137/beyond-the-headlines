@@ -10,7 +10,9 @@ Add one completed MP3 and its matching Google Doc, Markdown or plain text notes 
 
 For a bonus episode, append the same distinctive suffix to all filenames, such as `_how_its_made`. Keep the date and suffix unchanged when correcting an episode. They determine its public URL and permanent ID.
 
-GitHub Actions checks Sundays and Thursdays at 10 AM Los Angeles time. For a bonus, late upload or correction, open the workflow above and select **Run workflow** on **main**. A run may start late. Check the run log for errors and skipped pairs. The two jobs check Drive and publish the website. If deployment fails after a commit, rerun the workflow.
+GitHub Actions checks Sundays and Thursdays at 9:57 AM Los Angeles time. At 10:15 AM Pacific, ChatGPT Cloud checks for a missing episode and can request a backup sync by updating `.github/podcast-request.txt` on main with the Pacific date if no publisher is active. GitHub Actions handles the import and deployment. Ordinary website pushes only deploy the checked-in files. For a bonus, late upload or correction, open the workflow above and select **Run workflow** on **main**. A run may start late. Check the run log for errors and skipped pairs. The two jobs check Drive and publish the website. If deployment fails after a commit, rerun the workflow.
+
+Use `## Heading` on its own line for custom show note headings. The publisher also recognizes standard sections, numbered stories and titles followed by “Competing frames:”. Bold headings appear on the website and in the HTML feed content where supported.
 
 ## Chapters and transcripts
 
