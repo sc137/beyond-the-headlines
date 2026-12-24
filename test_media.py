@@ -66,3 +66,16 @@ class MediaTests(unittest.TestCase):
             self.assertEqual(owner.findtext(apple('email')), OWNER_EMAIL)
             guid, = show.findall('{'+NS+'}guid')
             self.assertEqual(guid.text, str(expected))
+
+    def test_show_note_headings(self):
+        from publish import notes_html
+        rendered = notes_html("Cross-Story Threads This Week\nStory Breakdowns\n"
+                              "Trade: A & B\n\nCompeting frames: Text\n"
+                              "## Context <today>\n1. A numbered story\n"
+                              "Full Transcript\nMarcus: Hi\n2. Spoken words")
+        for heading in ['Cross-Story Threads This Week', 'Story Breakdowns',
+                        'Trade: A &amp; B', 'Context &lt;today&gt;', '1. A numbered story',
+                        'Full Transcript']:
+            self.assertIn('<h3><strong>'+heading+'</strong></h3>', rendered)
+        self.assertIn('<p><strong>Competing frames:</strong> Text</p>', rendered)
+        self.assertIn('<p>2. Spoken words</p>', rendered)
